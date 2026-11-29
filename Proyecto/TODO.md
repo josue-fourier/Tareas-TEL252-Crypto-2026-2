@@ -35,14 +35,14 @@ Actualizado: 26-nov.
 
 ### P3: Seba
 - [ ] Revisar y recortar el marco teórico
-- [ ] Confirmar en FIPS 205 los tamaños de firma del nivel de 128 bits (marca en rojo en el informe)
+- [ ] Confirmar en FIPS 205 los tamaños de firma del nivel de 128 bits (marca en rojo en el informe) → lo cubre Sebastián en el marco teórico
 - [ ] Revisar y ajustar el borrador de las diapositivas (`presentacion/main.tex`)
 
 ### P4: Cristian
 - [ ] Dudas para Berioska: si la portada, las referencias y el anexo cuentan en las 7 páginas (hoy el PDF tiene 9 con portada e índices); si vale usar una librería para ECDSA; dónde publicar el video
-- [ ] Conseguir un grupo para la retroalimentación cruzada, y el anexo con la retroalimentación dada y recibida
+- [ ] Conseguir un grupo para la retroalimentación cruzada, y el anexo con la retroalimentación dada y recibida → después de presentar
 - [ ] Revisar la introducción y la metodología
-- [ ] Roles USM de Seba, Cristian y Bastián (portada del informe). Equipo: **Hashquantum (grupo 12)**
+- [x] Roles USM de los 4 integrantes en la portada del informe. Equipo: **Hashquantum (grupo 12)**
 - [ ] Revisión final y PDF de entrega (`\borradorfalse`)
 
 ### P2 y P4
