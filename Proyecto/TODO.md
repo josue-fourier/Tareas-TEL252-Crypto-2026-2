@@ -37,6 +37,12 @@ Actualizado: 29-nov.
 ### P3: Seba
 - [ ] Revisar y recortar el marco teórico
 - [ ] Confirmar en FIPS 205 los tamaños de firma del nivel de 128 bits (marca en rojo en el informe) → lo cubre Sebastián en el marco teórico
+  - Datos ya revisados en FIPS 205, Tabla 2 (pág. 43), para el marco teórico:
+    - Nivel de 128 bits = **categoría de seguridad 1** del NIST (n = 16 bytes). FIPS 205 aclara que no da un número de "bits de seguridad": la categoría 1 significa que romperlo cuesta al menos lo mismo que buscar la clave de AES-128.
+    - **SLH-DSA-128s:** clave pública de 32 B y firma de **7 856 B**. **SLH-DSA-128f:** clave pública de 32 B y firma de **17 088 B** (la "f" firma más rápido con firmas más grandes). Vale igual para las variantes SHA2 y SHAKE.
+    - Garantía EUF-CMA hasta **2^64 firmas por clave** y sin estado. Nuestro Merkle h = 4 firma solo 16 mensajes y con estado.
+    - Para contrastar: nuestra firma Merkle w = 16 (2 308 B) es 3,4 veces más chica que la de 128s. Pero usamos SHA-256 completo (n = 32 B), y la variante de SLH-DSA con n = 32 es la 256s (categoría 5): **29 792 B**.
+    - Categorías: n = 16 → 1, n = 24 → 3 (192s 16 224 B, 192f 35 664 B), n = 32 → 5 (256s 29 792 B, 256f 49 856 B).
 - [ ] Revisar y ajustar el borrador de las diapositivas (`presentacion/main.tex`)
 
 ### P4: Cristian
