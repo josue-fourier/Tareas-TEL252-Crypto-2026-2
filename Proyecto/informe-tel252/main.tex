@@ -132,31 +132,39 @@ Las firmas basadas en hash ofrecen una alternativa cuya seguridad depende solo d
 \section{Marco teórico}
 % Responsable: P3. Presupuesto: ~1,5 páginas.
 % =====================================================================
-\subsection{Funciones hash y firmas digitales}
-Una función hash criptográfica $H$ transforma un mensaje de largo arbitrario en un resumen de largo fijo; SHA-256 produce 256 bits \parencite{fips1804}. Se le exige resistencia a preimagen (dado $y$, es inviable hallar $m$ con $H(m)=y$), a segunda preimagen y a colisiones \parencite{paar2010}. En un esquema de firma, quien posee la clave privada firma el resumen $H(m)$ y cualquiera con la clave pública verifica la firma. ECDSA sobre la curva P-256, el esquema de referencia de este trabajo, produce firmas de 64 bytes \parencite{fips1865}.
+section{Marco teórico}
+% Responsable: P3. Presupuesto: ~1,5 páginas.
+% =====================================================================
 
-\subsection{La amenaza cuántica}
-El algoritmo de Shor resuelve la factorización y el logaritmo discreto en tiempo polinomial, por lo que un computador cuántico suficientemente grande rompería RSA, DSA y ECDSA, y alargar las claves no lo evita \parencite{shor1994}. El algoritmo de Grover, en cambio, acelera la búsqueda exhaustiva solo de forma cuadrática: una preimagen de SHA-256 sigue costando del orden de $2^{128}$ operaciones \parencite{grover1996}. El borrador NIST IR 8547 clasifica ECDSA y RSA como vulnerables, propone dejar de permitirlas después de 2035 y nombra como reemplazos los esquemas basados en hash de FIPS 205 y SP 800-208 \parencite{nistir8547}.
+\subsection{Funciones hash y firmas digitales}
+Una función hash criptográfica $H$ transforma un mensaje de longitud arbitraria en un resumen de tamaño fijo. SHA-256 genera resúmenes de 256 bits y ofrece resistencia a ataques de preimagen, segunda preimagen y colisiones \parencite{fips1804,paar2010}. En una firma digital, el emisor utiliza su clave privada para firmar y el receptor verifica mediante la clave pública. Como referencia, ECDSA sobre P-256 genera firmas de 64 bytes en representación binaria fija $(r\parallel s)$ \parencite{fips1865}.
+
+\subsection{Amenaza cuántica}
+El algoritmo de Shor permite resolver la factorización y el logaritmo discreto en tiempo polinomial, comprometiendo la seguridad de RSA, DSA y ECDSA frente a computadores cuánticos suficientemente potentes \parencite{shor1994}. Por otro lado, Grover acelera la búsqueda exhaustiva de forma cuadrática, reduciendo la seguridad efectiva de SHA-256 a aproximadamente 128 bits frente a ataques de preimagen \parencite{grover1996}. El NIST identifica estos riesgos y establece una transición hacia algoritmos resistentes a ataques cuánticos, entre ellos las firmas basadas en hash \parencite{nistir8547}.
 
 \subsection{Firma de Lamport}
-La clave privada son $2\times256$ valores aleatorios de 32 bytes, $sk_{i,b}$, y la clave pública es el hash de cada uno, $pk_{i,b}=H(sk_{i,b})$ \parencite{lamport1979}. Para firmar $m$ se revela $sk_{i,b_i}$, donde $b_i$ es el bit $i$ de $H(m)$; para verificar se comprueba que $H(sk_{i,b_i})=pk_{i,b_i}$. Falsificar exige invertir el hash. La firma mide $8\,192$ bytes y las claves $16\,384$ bytes cada una. La clave es de un solo uso: cada firma revela la mitad de los secretos.
+El esquema de Lamport utiliza $2\times256$ valores aleatorios de 32 bytes como clave privada, $sk_{i,b}$, y sus respectivos hashes como clave pública, $pk_{i,b}=H(sk_{i,b})$ \parencite{lamport1979}. Para firmar un mensaje se revela el secreto correspondiente a cada bit de $H(m)$. El verificador comprueba los hashes obtenidos con la clave pública. La firma ocupa 8192 bytes y cada clave 16384 bytes. Su principal limitación es que cada par de claves permite firmar un único mensaje, pues reutilizarla compromete su seguridad.
 
 \subsection{Firma de Winternitz (WOTS)}
-WOTS reduce la firma firmando varios bits a la vez \parencite{merkle1989}. El resumen se divide en $\ell_1$ dígitos en base $w$, y a cada dígito se le asocia una cadena que parte de un secreto $x$ y aplica $H$ hasta $w-1$ veces; el último valor, $H^{w-1}(x)$, es la clave pública de la cadena. Para firmar el dígito $d$ se revela $H^{d}(x)$, y para verificar se aplica $H$ otras $w-1-d$ veces. Una suma de control $C=\sum_i (w-1-d_i)$, firmada en $\ell_2$ dígitos extra, impide que un atacante avance en las cadenas: subir un dígito obliga a bajar otro, lo que exigiría invertir $H$. Con resúmenes de 256 bits:
+WOTS optimiza Lamport agrupando los bits del resumen en dígitos de base $w$ \parencite{merkle1989}. Cada dígito corresponde a una cadena de hashes: para firmar se revela un valor intermedio y para verificar se completa la cadena hasta su valor público. Una suma de control evita modificaciones de los dígitos que permitan falsificar firmas. Para SHA-256:
+
 \begin{equation}
-  \ell_1=\left\lceil \frac{256}{\log_2 w}\right\rceil,\qquad
-  \ell_2=\left\lfloor \frac{\log_2\!\big(\ell_1 (w-1)\big)}{\log_2 w}\right\rfloor+1,\qquad
-  |\sigma_{\mathrm{WOTS}}|=32\,(\ell_1+\ell_2)\B .
+\begin{aligned}
+\ell_1 &= \left\lceil\frac{256}{\log_2 w}\right\rceil,\\
+\ell_2 &= \left\lfloor\frac{\log_2(\ell_1(w-1))}{\log_2 w}\right\rfloor+1,\\
+|\sigma_{\mathrm{WOTS}}| &= 32(\ell_1+\ell_2)\ \text{bytes}.
+\end{aligned}
 \end{equation}
-Al aumentar $w$ baja el número de cadenas y crece su largo: la firma se achica y el cómputo aumenta.
+
+Un valor mayor de $w$ reduce la cantidad de elementos de la firma, pero aumenta el trabajo computacional de las cadenas. En este proyecto se utiliza $w=16$ para evaluar este compromiso.
 
 \subsection{Árbol de Merkle}
-Para firmar más de un mensaje con una sola clave pública se generan $2^h$ claves WOTS y se combinan en un árbol binario de hash: cada hoja es el hash de una clave pública WOTS y cada nodo es el hash de la concatenación de sus hijos \parencite{merkle1989}. La raíz, de 32 bytes, es la clave pública. La firma del mensaje $i$ contiene la firma WOTS con la clave $i$, la clave pública WOTS comprimida (32 bytes), los $h$ nodos hermanos del camino hasta la raíz y el índice:
-\begin{equation}
-  |\sigma_{\mathrm{Merkle}}| = |\sigma_{\mathrm{WOTS}}| + 32 + 32h + 4\B .
-\end{equation}
-Incluir la clave pública WOTS es redundante, porque el verificador la reconstruye desde la firma; cuesta 32 bytes y simplifica la verificación.
-El esquema tiene estado: el firmante debe recordar qué índices usó y no repetirlos nunca. XMSS y LMS, estandarizados por el NIST en SP 800-208, siguen este diseño \parencite{nist800208}. SLH-DSA (FIPS 205) elimina el estado a cambio de firmas más grandes \parencite{fips205}. \pend{P3: confirmar en FIPS 205 los tamaños de firma del nivel de 128 bits}
+El árbol de Merkle permite utilizar múltiples claves WOTS bajo una misma clave pública. Se generan $2^h$ claves y sus hashes forman las hojas de un árbol binario, cuyos nodos se calculan aplicando $H$ a la concatenación de sus hijos. La raíz constituye la clave pública del esquema \parencite{merkle1989}. Cada firma incluye la firma WOTS, la información necesaria para reconstruir su clave pública y los $h$ hashes hermanos del camino hasta la raíz. Para la implementación se considera una altura $h=4$, equivalente a 16 claves de un solo uso. El firmante debe registrar los índices utilizados para evitar su reutilización. Esquemas como XMSS y LMS siguen este enfoque y están estandarizados en NIST SP 800-208 \parencite{nist800208}.
+
+\subsection{SLH-DSA y FIPS 205}
+El estándar FIPS 205 del NIST define SLH-DSA, un esquema de firma digital basado en hashes que no requiere mantener un estado de las firmas anteriores. Para la categoría de seguridad 1 (128 bits), sus variantes SHA2 y SHAKE presentan firmas de 7856 bytes en las versiones 128s y de 17088 bytes en las versiones 128f. Las claves públicas ocupan 32 bytes en ambos casos. Las variantes \textit{s} priorizan firmas pequeñas, mientras que las \textit{f} priorizan la velocidad de ejecución \parencite{fips205}. Estos valores permiten comparar el costo de almacenamiento de un estándar basado en hash con ECDSA P-256 y con la implementación experimental del proyecto.
+
+
 
 % =====================================================================
 \section{Metodología}
