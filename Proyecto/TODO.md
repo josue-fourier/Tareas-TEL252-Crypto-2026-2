@@ -26,12 +26,12 @@ Actualizado: 26-nov.
 ## Pendiente
 
 ### P1: Bastián
-- [ ] Lamport con sus 3 pruebas (firma válida, mensaje alterado, otra clave)
-- [ ] WOTS w = 4, 16 y 256 con sus 3 pruebas. Ya existe en `codigo/merkle_wots.py`: reutilizarlo o validarlo, no duplicarlo
-- [ ] Ataque a Lamport con k = 6 firmas: bits fijos e intentos observados frente a los esperados (≈ 2^8)
-- [ ] `demo.py` para el video
-- [ ] Informe: párrafo "Prueba de concepto" (Lamport, WOTS y ataque) y la "Firma medida" de Lamport en la Tabla 1
-- [ ] Código nuevo en `codigo/`, importando `H` de `merkle_wots.py` (sirve como `common.py`)
+- [x] Lamport con sus 3 pruebas (firma válida, mensaje alterado, otra clave) (`codigo/lamport.py`, `codigo/test_esquemas.py`)
+- [x] WOTS w = 4, 16 y 256 con sus 3 pruebas. Ya existe en `codigo/merkle_wots.py`: reutilizarlo o validarlo, no duplicarlo (`codigo/test_esquemas.py`, `codigo/demo.py`)
+- [x] Ataque a Lamport con k = 6 firmas: bits fijos e intentos observados frente a los esperados (≈ 2^8) (`codigo/lamport.py`)
+- [x] `demo.py` para el video (`codigo/demo.py`)
+- [x] Informe: párrafo "Prueba de concepto" (Lamport, WOTS y ataque) y la "Firma medida" de Lamport en la Tabla 1 (`informe-tel252/main.tex`)
+- [x] Código nuevo en `codigo/`, importando `H` de `merkle_wots.py` (sirve como `common.py`)
 
 ### P3: Seba
 - [ ] Revisar y recortar el marco teórico

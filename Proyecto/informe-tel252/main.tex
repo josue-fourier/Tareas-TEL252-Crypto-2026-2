@@ -189,7 +189,7 @@ Con $w=16$, la firma del árbol de Merkle mide 2\,308 bytes, 36,1 veces la de EC
     \toprule
     Esquema & Clave pública (B) & Firma teórica (B) & Firma medida (B) \\
     \midrule
-    Lamport                  & 16\,384 & 8\,192 & \pend{--} \\
+    Lamport                  & 16\,384 & 8\,192 & 8\,192 \\
     WOTS, $w=16$             & 2\,144  & 2\,144 & 2\,144 \\
     Merkle $h=4$, $w=4$      & 32      & 4\,420 & 4\,420 \\
     Merkle $h=4$, $w=16$     & 32      & 2\,308 & 2\,308 \\
@@ -232,7 +232,7 @@ Con $w=16$, la firma del árbol de Merkle mide 2\,308 bytes, 36,1 veces la de EC
   \label{fig:resultados}
 \end{figure}
 
-\textbf{Prueba de concepto.} En el árbol de Merkle ($h=4$, $w=16$) las 16 firmas verificaron; la firma de un mensaje alterado y una firma hecha con otro árbol fueron rechazadas; y el firmante rechazó el decimoséptimo mensaje con el error de claves agotadas. \pend{P1: resultado de las tres pruebas para Lamport y WOTS; en el ataque, bits fijos y cantidad de intentos observados frente a los esperados ($\approx 2^8$).}
+\textbf{Prueba de concepto.} En el árbol de Merkle ($h=4$, $w=16$) las 16 firmas verificaron; la firma de un mensaje alterado y una firma hecha con otro árbol fueron rechazadas; y el firmante rechazó el decimoséptimo mensaje con el error de claves agotadas. En Lamport y en WOTS ($w\in\{4,16,256\}$, con firmas medidas de $4\,256$, $2\,144$ y $1\,088\B$) se cumplieron las tres pruebas: la firma válida verificó y tanto el mensaje alterado como la firma hecha con otra clave fueron rechazados. Al reutilizar una misma clave Lamport en $k=6$ firmas legítimas quedaron 7 bits fijos frente a los 8 esperados ($505$ de $512$ secretos revelados), y el mensaje falsificado \enquote{Transferir \$1000 a Mallory \#130} verificó tras 130 intentos, consistente con el orden esperado de $2^8=256$ intentos ($2^7=128$ dados los 7 bits fijos).
 
 % =====================================================================
 \section{Análisis}
