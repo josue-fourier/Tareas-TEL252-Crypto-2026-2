@@ -9,7 +9,7 @@ Firmas basadas en hash frente a ECDSA. La presentación es el **lun 30-nov o el 
 | P3 | Sebastián Moya | Marco teórico y diapositivas |
 | P4 | Cristian Pizarro | Informe y coordinación |
 
-Actualizado: 26-nov.
+Actualizado: 29-nov.
 
 ## Ya hecho
 - [x] Repartir roles
@@ -22,6 +22,7 @@ Actualizado: 26-nov.
 - [x] Análisis: contraste con la hipótesis (las 4 partes se cumplen), predicción frente a medición y variabilidad (P2)
 - [x] PoC de Merkle: 16 firmas, mensaje alterado, firma de otro árbol y firma #17 rechazada (P2)
 - [x] Borrador de la presentación Beamer (`presentacion/main.tex`, 13 láminas)
+- [x] Pruebas (10) y `demo.py` verificados en el servidor (29-nov)
 
 ## Pendiente
 
@@ -47,7 +48,8 @@ Actualizado: 26-nov.
 
 ### P2 y P4
 - [ ] Análisis: "Limitaciones y contexto" (migración del NIST, tamaño frente a SLH-DSA)
-- [ ] Conclusión de 3 a 5 frases (falta el resultado del ataque a Lamport)
+- [x] Ataque a Lamport repetido 1 000 veces (`codigo/ataque_bench.py`, `codigo/ataque_resultados.json`): resultado en el informe y en la lámina de conclusiones
+- [ ] Conclusión: borrador listo (29-nov), revisarla entre todos
 
 ### Video y presentación
 - [ ] Grabar el video de 5 min (P1 o P2)

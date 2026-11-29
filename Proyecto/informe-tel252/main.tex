@@ -232,7 +232,7 @@ Con $w=16$, la firma del árbol de Merkle mide 2\,308 bytes, 36,1 veces la de EC
   \label{fig:resultados}
 \end{figure}
 
-\textbf{Prueba de concepto.} En el árbol de Merkle ($h=4$, $w=16$) las 16 firmas verificaron; la firma de un mensaje alterado y una firma hecha con otro árbol fueron rechazadas; y el firmante rechazó el decimoséptimo mensaje con el error de claves agotadas. En Lamport y en WOTS ($w\in\{4,16,256\}$, con firmas medidas de $4\,256$, $2\,144$ y $1\,088\B$) se cumplieron las tres pruebas: la firma válida verificó y tanto el mensaje alterado como la firma hecha con otra clave fueron rechazados. Al reutilizar una misma clave Lamport en $k=6$ firmas legítimas quedaron 7 bits fijos frente a los 8 esperados ($505$ de $512$ secretos revelados), y el mensaje falsificado \enquote{Transferir \$1000 a Mallory \#130} verificó tras 130 intentos, consistente con el orden esperado de $2^8=256$ intentos ($2^7=128$ dados los 7 bits fijos).
+\textbf{Prueba de concepto.} En el árbol de Merkle ($h=4$, $w=16$) las 16 firmas verificaron; la firma de un mensaje alterado y una firma hecha con otro árbol fueron rechazadas; y el firmante rechazó el decimoséptimo mensaje con el error de claves agotadas. En Lamport y en WOTS ($w\in\{4,16,256\}$, con firmas medidas de $4\,256$, $2\,144$ y $1\,088\B$) se cumplieron las tres pruebas: la firma válida verificó y tanto el mensaje alterado como la firma hecha con otra clave fueron rechazados. Al reutilizar una misma clave Lamport en $k=6$ firmas legítimas quedaron 7 bits fijos frente a los 8 esperados ($505$ de $512$ secretos revelados), y el mensaje falsificado \enquote{Transferir \$1000 a Mallory \#130} verificó tras 130 intentos, consistente con el orden esperado de $2^8=256$ intentos ($2^7=128$ dados los 7 bits fijos). Repetido 1\,000 veces con claves y mensajes distintos (\texttt{codigo/ataque\_bench.py}), el ataque falsificó una firma válida en todos los casos: quedaron en promedio 7,9 bits fijos (desviación estándar 2,8; esperado: 8) y la mediana fue de 117 intentos. La media, de 2\,262 intentos, la dominan los pocos casos con muchos bits fijos (hasta 19), porque el costo crece como $2^{b}$ con $b$ bits fijos. Cada falsificación tomó en promedio 3,4~ms.
 
 % =====================================================================
 \section{Análisis}
@@ -250,7 +250,8 @@ Con $w=16$, la firma del árbol de Merkle mide 2\,308 bytes, 36,1 veces la de EC
 \section{Conclusión}
 % Responsables: P2 y P4. Presupuesto: ~0,25 página.
 % =====================================================================
-\pend{Responder el problema en 3 a 5 frases: cuánto cuesta en tamaño y tiempo una firma basada en hash frente a ECDSA, qué partes de la hipótesis se cumplieron, qué demuestra el ataque a Lamport y qué quedaría como trabajo futuro (W-OTS+, SLH-DSA, implementación en C).}
+% Borrador (29-nov): revisar entre todos.
+Una firma basada en hash es viable en tiempo, pero cara en tamaño: con $w=16$, el árbol de Merkle verifica en 2,5 veces el tiempo de ECDSA P-256, aun en Python puro, pero su firma es 36 veces más grande (2\,308 frente a 64 bytes). Las cuatro partes de la hipótesis se cumplieron, y $w$ resultó ser la perilla del compromiso: $w=256$ reduce la firma a 1\,252 bytes a cambio de un cómputo 13 veces mayor. El ataque a Lamport muestra que el estado es la parte crítica: con seis firmas hechas con la misma clave, un atacante falsificó una firma válida en los 1\,000 ensayos, en milisegundos. Como trabajo futuro quedan W-OTS+, SLH-DSA (sin estado) y una implementación en C, para comparar tiempos con ECDSA en igualdad de condiciones.
 
 % =====================================================================
 {\sloppy\printbibliography[title={Referencias}]}

@@ -1,18 +1,40 @@
 # Proyecto TEL252: firmas digitales basadas en hash
 
-Pendientes, roles y cómo compilar: [TODO.md](TODO.md).
+Equipo **Hashquantum (grupo 12)**. Pendientes, roles y cómo compilar: [TODO.md](TODO.md).
 
 ```
 Proyecto/
-├── informe-tel252/      Informe LaTeX (main.tex, referencias.bib)
-├── presentacion/        Beamer de la presentación (usa las figuras del informe)
-│   └── figuras/         PDF de las figuras (los genera codigo/bench.ipynb)
+├── informe-tel252/          Informe LaTeX (main.tex, referencias.bib)
+│   └── figuras/             PDF de las figuras (los genera codigo/bench.ipynb)
+├── presentacion/            Beamer de la presentación (toma las figuras de ../informe-tel252/figuras)
 └── codigo/
-    ├── merkle_wots.py   H (SHA-256), chain, WOTS y MerkleTree: importar desde aquí, no copiar
-    ├── bench.ipynb      Benchmark vs ECDSA P-256, PoC de Merkle y gráficos
-    └── resultados.json  Medias y desviaciones de la última corrida (N=10000)
+    ├── merkle_wots.py       H (SHA-256), chain, WOTS y MerkleTree: importar desde aquí, no copiar
+    ├── lamport.py           Lamport y el ataque por reutilización de clave (ataque_reutilizacion_lamport)
+    ├── test_esquemas.py     Pruebas: Lamport, WOTS (w=4, 16, 256), ataque k=6 y Merkle
+    ├── demo.py              Demostración para el video (3 partes de la PoC)
+    ├── bench.ipynb          Benchmark vs ECDSA P-256, PoC de Merkle y gráficos
+    ├── resultados.json      Medias y desviaciones del benchmark (N=10000)
+    ├── ataque_bench.py      Ataque a Lamport: corrida de la demo + 1000 ensayos con claves y mensajes distintos
+    └── ataque_resultados.json  Resultado de ataque_bench.py (bits fijos, intentos, firmas aceptadas)
 ```
 
-- Compilar el informe: `latexmk -pdf main.tex` dentro de `informe-tel252/`.
-- Código nuevo (Lamport, ataque, etc.): agregar módulos en `codigo/` y reutilizar `H` de `merkle_wots.py`.
-- `bench.ipynb` se ejecuta desde `codigo/` (ahí encuentra `merkle_wots.py`); con N=10000 tarda ~8 min.
+## Ejecutar (desde `codigo/`)
+
+| Qué | Comando | Tiempo |
+|---|---|---|
+| Pruebas | `python -m unittest test_esquemas` | < 1 s (10 pruebas) |
+| Demo del video | `python demo.py` (con `--pausa` para narrar) | segundos |
+| Ataque a Lamport, estadística | `python ataque_bench.py --ensayos 1000 --k 6` | ~4 s |
+| Benchmark y gráficos | ejecutar `bench.ipynb` | ~8 min con N=10000 |
+
+Solo usan la biblioteca estándar (`hashlib`), salvo ECDSA en `bench.ipynb` (`cryptography`).
+
+## Resultados clave
+
+- Merkle `h=4`, `w=16`: firma de 2 308 B (36,1 veces ECDSA P-256) y verificación en 0,163 ms (2,5 veces ECDSA).
+- Ataque a Lamport con `k=6` firmas de la misma clave: firma falsificada aceptada en 1000 de 1000 ensayos; 7,9 bits fijos en promedio (esperado 8) y mediana de 117 intentos.
+
+## Compilar
+
+- Informe y presentación: `latexmk -pdf main.tex` dentro de cada carpeta. Los `main.pdf` están en `.gitignore`.
+- Código nuevo: agregar módulos en `codigo/` y reutilizar `H` de `merkle_wots.py`.

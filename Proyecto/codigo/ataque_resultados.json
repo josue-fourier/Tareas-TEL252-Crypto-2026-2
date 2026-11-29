@@ -1,0 +1,39 @@
+{
+  "k": 6,
+  "esperado": {
+    "bits_fijos": 8.0,
+    "intentos": 256
+  },
+  "demo": {
+    "mensaje_falso": "Transferir $1000 a Mallory #130",
+    "bits_fijos": 7,
+    "intentos": 130,
+    "intentos_esperados_dado_fijos": 128,
+    "historial_bits_fijos": [
+      256,
+      126,
+      63,
+      36,
+      15,
+      7
+    ],
+    "aceptada": true
+  },
+  "repeticion": {
+    "ensayos": 1000,
+    "todas_aceptadas": true,
+    "bits_fijos": {
+      "media": 7.883,
+      "desv": 2.827597267346661,
+      "min": 1,
+      "max": 19
+    },
+    "intentos": {
+      "media": 2261.587,
+      "mediana": 116.5,
+      "min": 1,
+      "max": 475596
+    },
+    "segundos_totales": 3.4098627360071987
+  }
+}
