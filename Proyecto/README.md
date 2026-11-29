@@ -32,6 +32,7 @@ Solo usan la biblioteca estándar (`hashlib`), salvo ECDSA en `bench.ipynb` (`cr
 ## Resultados clave
 
 - Merkle `h=4`, `w=16`: firma de 2 308 B (36,1 veces ECDSA P-256) y verificación en 0,163 ms (2,5 veces ECDSA).
+- Frente a FIPS 205: SLH-DSA-128s firma 7 856 B (categoría 1) y SLH-DSA-256s, con el mismo `n=32` que nuestro SHA-256, firma 29 792 B, ambos sin estado y hasta 2^64 firmas.
 - Ataque a Lamport con `k=6` firmas de la misma clave: firma falsificada aceptada en 1000 de 1000 ensayos; 7,9 bits fijos en promedio (esperado 8) y mediana de 117 intentos.
 
 ## Compilar

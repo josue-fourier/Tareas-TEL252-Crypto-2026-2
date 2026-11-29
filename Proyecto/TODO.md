@@ -35,27 +35,22 @@ Actualizado: 29-nov.
 - [x] Código nuevo en `codigo/`, importando `H` de `merkle_wots.py` (sirve como `common.py`)
 
 ### P3: Seba
-- [ ] Revisar y recortar el marco teórico
-- [ ] Confirmar en FIPS 205 los tamaños de firma del nivel de 128 bits (marca en rojo en el informe) → lo cubre Sebastián en el marco teórico
-  - Datos ya revisados en FIPS 205, Tabla 2 (pág. 43), para el marco teórico:
-    - Nivel de 128 bits = **categoría de seguridad 1** del NIST (n = 16 bytes). FIPS 205 aclara que no da un número de "bits de seguridad": la categoría 1 significa que romperlo cuesta al menos lo mismo que buscar la clave de AES-128.
-    - **SLH-DSA-128s:** clave pública de 32 B y firma de **7 856 B**. **SLH-DSA-128f:** clave pública de 32 B y firma de **17 088 B** (la "f" firma más rápido con firmas más grandes). Vale igual para las variantes SHA2 y SHAKE.
-    - Garantía EUF-CMA hasta **2^64 firmas por clave** y sin estado. Nuestro Merkle h = 4 firma solo 16 mensajes y con estado.
-    - Para contrastar: nuestra firma Merkle w = 16 (2 308 B) es 3,4 veces más chica que la de 128s. Pero usamos SHA-256 completo (n = 32 B), y la variante de SLH-DSA con n = 32 es la 256s (categoría 5): **29 792 B**.
-    - Categorías: n = 16 → 1, n = 24 → 3 (192s 16 224 B, 192f 35 664 B), n = 32 → 5 (256s 29 792 B, 256f 49 856 B).
+- [x] Marco teórico nuevo (Seba, 29-nov). Claude corrigió un `section` duplicado, la fórmula del tamaño de la firma Merkle (la usa la Tabla 1), los $w$ evaluados y el formato de números
+- [x] FIPS 205: categoría 1, SLH-DSA-128s/128f (7 856 / 17 088 B) y 2^64 firmas por clave, en el marco teórico
 - [ ] Revisar y ajustar el borrador de las diapositivas (`presentacion/main.tex`)
 
 ### P4: Cristian
-- [ ] Dudas para Berioska: si la portada, las referencias y el anexo cuentan en las 7 páginas (hoy el PDF tiene 9 con portada e índices); si vale usar una librería para ECDSA; dónde publicar el video
+- [ ] Dudas para Berioska: si vale usar una librería para ECDSA y dónde publicar el video. Páginas: decidimos no contar portada ni índice; cuerpo + referencias = 7 páginas exactas (págs. 3-9 del PDF) y el anexo queda en la 10
 - [ ] Conseguir un grupo para la retroalimentación cruzada, y el anexo con la retroalimentación dada y recibida → después de presentar
 - [ ] Revisar la introducción y la metodología
 - [x] Roles USM de los 4 integrantes en la portada del informe. Equipo: **Hashquantum (grupo 12)**
 - [ ] Revisión final y PDF de entrega (`\borradorfalse`)
 
 ### P2 y P4
-- [ ] Análisis: "Limitaciones y contexto" (migración del NIST, tamaño frente a SLH-DSA)
+- [x] Análisis: "Limitaciones y contexto" (IR 8547 y 2035; frente a SLH-DSA-128s y 256s; 123 veces ECDSA). Revisarlo entre todos
 - [x] Ataque a Lamport repetido 1 000 veces (`codigo/ataque_bench.py`, `codigo/ataque_resultados.json`): resultado en el informe y en la lámina de conclusiones
 - [ ] Conclusión: borrador listo (29-nov), revisarla entre todos
+- [x] Valor esperado teórico del ataque, (1 + 2^(1-k))^256 ≈ 2 640 intentos, en el informe
 
 ### Video y presentación
 - [ ] Grabar el video de 5 min (P1 o P2)
