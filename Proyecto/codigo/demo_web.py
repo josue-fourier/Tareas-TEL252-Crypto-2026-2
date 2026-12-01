@@ -14,6 +14,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import struct
 import sys
@@ -44,6 +45,15 @@ def _read_lines(path: Path, start: int, end: int) -> dict[str, Any]:
         "fin": min(end, len(lines)),
         "codigo": "\n".join(slice_lines),
     }
+
+
+def _snippet(first: Any, last: Any = None) -> dict[str, Any]:
+    """Trozo de código fuente desde el inicio de `first` hasta el final de `last`."""
+    last = first if last is None else last
+    path = Path(inspect.getsourcefile(first))
+    inicio = inspect.getsourcelines(first)[1]
+    lineas, ini_last = inspect.getsourcelines(last)
+    return _read_lines(path, inicio, ini_last + len(lineas) - 1)
 
 
 def _reconstruct_merkle_steps(arbol: MerkleTree, idx: int) -> list[dict[str, Any]]:
@@ -423,19 +433,18 @@ class DemoSession:
     # Código fuente real para el visor de código
     # ------------------------------------------------------------------
     def get_source_snippets(self) -> dict[str, Any]:
-        merkle_path = BASE_DIR / "merkle_wots.py"
-        lamport_path = BASE_DIR / "lamport.py"
+        # Las líneas se calculan desde el código, así siguen calzando si alguien edita los módulos.
         return {
             "parte1": [
-                _read_lines(merkle_path, 58, 86),
-                _read_lines(lamport_path, 41, 64),
+                _snippet(WOTS.keygen, WOTS.verify),
+                _snippet(Lamport.sign, Lamport.verify),
             ],
             "parte2": [
-                _read_lines(lamport_path, 66, 139),
+                _snippet(ataque_reutilizacion_lamport),
             ],
             "parte3": [
-                _read_lines(merkle_path, 87, 148),
-                _read_lines(merkle_path, 149, 186),
+                _snippet(MerkleTree, MerkleTree.sign),
+                _snippet(MerkleTree.verify),
             ],
         }
 

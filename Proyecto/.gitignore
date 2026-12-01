@@ -1,3 +1,4 @@
 videitos/
-presentacion/
 guion_video.md
+__pycache__/
+*.pyc
