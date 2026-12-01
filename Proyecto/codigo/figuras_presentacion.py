@@ -59,9 +59,10 @@ def fig_ataque(ensayos: int, k: int) -> None:
 def fig_fips205() -> None:
     # Tamaños de firma en bytes: medido (ECDSA r||s, Merkle h=4) y FIPS 205, tabla 2.
     datos = [("ECDSA P-256", 64, C_GRIS), ("Merkle h=4\nw=16 (nuestro)", 2308, C_AZUL),
+             ("Lamport\n(nuestro)", 8192, "#8FA9D6"),
              ("SLH-DSA\n128s", 7856, C_OK), ("SLH-DSA\n128f", 17088, C_OK),
              ("SLH-DSA\n256s", 29792, C_OK)]
-    fig, ax = plt.subplots(figsize=(6.4, 2.9))
+    fig, ax = plt.subplots(figsize=(7.0, 2.9))
     ax.bar(range(len(datos)), [d[1] for d in datos], color=[d[2] for d in datos], width=0.6)
     ax.set_yscale("log")
     for i, (_, v, _) in enumerate(datos):

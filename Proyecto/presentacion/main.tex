@@ -5,14 +5,15 @@
 %  + conclusiones y preguntas en máx. 7'. Las figuras salen del informe.
 %  \pend{...} = dato que falta (en rojo); se apaga con \borradorfalse.
 % =====================================================================
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,es-tabla]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,calc}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+\usepackage{qrcode}
 
 \usetheme{default}
 \usecolortheme{seahorse}
@@ -48,7 +49,7 @@
   \begin{itemize}
     \item RSA, DSA y ECDSA son seguras porque factorizar enteros y calcular logaritmos discretos es difícil.
     \item El algoritmo de \textbf{Shor} resuelve ambos problemas en tiempo polinomial. Alargar las claves no sirve.
-    \item Por eso el NIST (IR 8547) propone \textbf{dejar de permitir} ECDSA y RSA después de \textbf{2035}.
+    \item Por eso el NIST (IR 8547, 2026) declara ECDSA y RSA \textbf{obsoletos} después de \textbf{2030} y los \textbf{prohíbe} después de \textbf{2035}.
   \end{itemize}
   \vspace{0.8em}
   \begin{block}{Alternativa: firmas basadas en hash}
@@ -61,38 +62,85 @@
   \centering\textbf{¿Cuánto cuesta esa seguridad en tamaño y en tiempo?}
 \end{frame}
 
-% ---------- 1:00 WOTS ----------
-\begin{frame}{WOTS: firmar dígitos con cadenas de hash}
+% ---------- 0:50 Lamport ----------
+\begin{frame}{Lamport: la firma basada en hash más simple}
   \centering
-  \begin{tikzpicture}[node distance=1.15cm, every node/.style={font=\small},
-      n/.style={draw, rounded corners, minimum width=1.25cm, minimum height=0.65cm, fill=white},
-      a/.style={-{Stealth}, thick}]
-    \node[n, fill=gray!15] (x) {$x$};
-    \node[n, right=of x] (h1) {$H(x)$};
-    \node[right=0.5cm of h1] (dots) {$\cdots$};
-    \node[n, right=0.5cm of dots, fill=azul!25] (hd) {$H^{d}(x)$};
-    \node[right=0.5cm of hd] (dots2) {$\cdots$};
-    \node[n, right=0.5cm of dots2, fill=green!20] (pk) {$H^{w-1}(x)$};
-    \draw[a] (x) -- (h1); \draw[a] (h1) -- (dots); \draw[a] (dots) -- (hd);
-    \draw[a] (hd) -- (dots2); \draw[a] (dots2) -- (pk);
-    \node[below=0.15cm of x] {\scriptsize secreto};
-    \node[below=0.15cm of hd] {\scriptsize firma del dígito $d$};
-    \node[below=0.15cm of pk] {\scriptsize clave pública};
-    \draw[thick, rojo, -{Stealth}] ($(hd.north)+(0,0.1)$) to[bend left=25]
-      node[above] {\scriptsize verificar: $w-1-d$ hashes más} ($(pk.north)+(0,0.1)$);
+  \begin{tikzpicture}[every node/.style={font=\scriptsize},
+      c/.style={draw, minimum width=0.95cm, minimum height=0.5cm, inner sep=1pt, fill=white},
+      s/.style={c, fill=azul!35}, a/.style={-{Stealth}, thick}]
+    % bits del resumen
+    \node[anchor=east] at (-0.7,0.75) {$H(m)$:};
+    \foreach \b/\x in {1/0,0/1.05,0/2.1,1/3.15} {\node[font=\small\bfseries] at (\x,0.75) {\b};}
+    \node at (4.2,0.75) {$\cdots$};
+    % clave privada
+    \node[anchor=east] at (-0.7,0) {bit $=0$:};
+    \node[anchor=east] at (-0.7,-0.55) {bit $=1$:};
+    \foreach \i/\x in {1/0,2/1.05,3/2.1,4/3.15} {
+      \node[c] (z\i) at (\x,0) {$sk_{\i,0}$};
+      \node[c] (u\i) at (\x,-0.55) {$sk_{\i,1}$};}
+    \node[s] at (0,-0.55) {$sk_{1,1}$}; \node[s] at (1.05,0) {$sk_{2,0}$};
+    \node[s] at (2.1,0) {$sk_{3,0}$};   \node[s] at (3.15,-0.55) {$sk_{4,1}$};
+    \node at (4.2,-0.28) {$\cdots\ 256$};
+    \node[font=\scriptsize\bfseries] at (1.6,-1.15) {Clave privada: 512 secretos al azar};
+    % flecha y clave pública
+    \draw[a] (4.95,-0.28) -- node[above] {$H$ a cada uno} (6.55,-0.28);
+    \foreach \i/\x in {1/7.25,2/8.3,3/9.35} {
+      \node[c] at (\x,0) {$pk_{\i,0}$}; \node[c] at (\x,-0.55) {$pk_{\i,1}$};}
+    \node at (10.3,-0.28) {$\cdots$};
+    \node[font=\scriptsize\bfseries] at (8.75,-1.15) {Clave pública: 512 hashes};
   \end{tikzpicture}
-  \vspace{0.6em}
+
+  \vspace{0.3em}
+  {\scriptsize En \textcolor{azul}{\textbf{azul}}: los secretos que se revelan para firmar (uno por bit de $H(m)$).}
+  \vspace{0.5em}
   \begin{itemize}
-    \item El resumen $H(m)$ se divide en $\ell_1$ dígitos en base $w$. Una suma de control ($\ell_2$ dígitos)
-          impide avanzar en las cadenas para falsificar.
-    \item $|\sigma_{\mathrm{WOTS}}| = 32\,\ell$ bytes, con $\ell = \ell_1+\ell_2$: \;
-          $w=4 \to \ell=133$, \; $w=16 \to 67$, \; $w=256 \to 34$.
-    \item \textbf{Compromiso:} con más $w$ hay menos cadenas (firma más pequeña), pero cada una es más larga (más cómputo).
-    \item Es de \textbf{un solo uso}: si se firma dos veces con la misma clave, se filtran secretos.
+    \item \textbf{Firmar:} por cada bit de $H(m)$ se revela el secreto de esa fila: 256 secretos, \textbf{8\,192 B}.
+    \item \textbf{Verificar:} se aplica $H$ a cada secreto revelado y se compara con la clave pública.
+    \item \textbf{Un solo uso:} cada firma revela la mitad de los secretos. Con varias firmas, un atacante
+          junta secretos y arma una firma nueva (lo medimos en el ataque).
+    \item Es la base de todo lo que sigue: WOTS achica la firma y Merkle permite firmar varias veces.
   \end{itemize}
 \end{frame}
 
-% ---------- 2:00 Merkle ----------
+% ---------- 1:45 WOTS ----------
+\begin{frame}{WOTS: firmar varios bits a la vez con cadenas de hash}
+  \centering
+  \begin{tikzpicture}[every node/.style={font=\scriptsize},
+      n/.style={draw, rounded corners, minimum width=0.95cm, minimum height=0.6cm, inner sep=1pt, fill=white},
+      a/.style={-{Stealth}, thick}]
+    \node[n, fill=gray!20] (x0) at (0,0) {$x$};
+    \node[n] (x1) at (1.45,0) {$H(x)$};
+    \node (d1) at (2.6,0) {$\cdots$};
+    \node[n, fill=azul!35] (x5) at (3.75,0) {$H^{5}(x)$};
+    \node[n] (x6) at (5.2,0) {$H^{6}(x)$};
+    \node (d2) at (6.35,0) {$\cdots$};
+    \node[n, fill=green!25] (x15) at (7.6,0) {$H^{15}(x)$};
+    \draw[a] (x0)--(x1); \draw[a] (x1)--(d1); \draw[a] (d1)--(x5);
+    \draw[a] (x5)--(x6); \draw[a] (x6)--(d2); \draw[a] (d2)--(x15);
+    \node[above=0.08cm of x0] {secreto};
+    \node[above=0.08cm of x5, font=\scriptsize\bfseries, text=azul] {firma del dígito 5};
+    \node[above=0.08cm of x15] {clave pública};
+    \draw[decorate, decoration={brace, mirror, amplitude=4pt}, thick]
+      ($(x0.south west)+(0,-0.12)$) -- node[below=5pt] {el firmante: 5 hashes} ($(x5.south east)+(0,-0.12)$);
+    \draw[decorate, decoration={brace, mirror, amplitude=4pt}, thick, rojo]
+      ($(x5.south east)+(0.05,-0.12)$) -- node[below=5pt, text=rojo] {el verificador: $15-5=10$ hashes} ($(x15.south east)+(0,-0.12)$);
+  \end{tikzpicture}
+
+  {\scriptsize Ejemplo con $w=16$: un dígito vale de 0 a 15 y su cadena tiene 15 pasos.}
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Lamport firma bit a bit. WOTS corta $H(m)$ en \textbf{dígitos} de $\log_2 w$ bits
+          (con $w=16$, 64 dígitos de 4 bits) y le da a cada uno una cadena de hashes.
+    \item \textbf{Firmar} el dígito $d$ es revelar el paso $d$ de su cadena. \textbf{Verificar} es completar
+          los $w-1-d$ pasos que faltan y comparar con la clave pública.
+    \item \textbf{Suma de control} (3 dígitos más): avanzar en una cadena es fácil, así que un atacante podría
+          subir un dígito. Pero entonces la suma baja, y bajarla exige invertir $H$.
+    \item Con $w=16$ son 67 cadenas: firma de \textbf{2\,144 B}, la cuarta parte de Lamport.
+          Más $w$ = menos cadenas, pero más largas (más cómputo).
+  \end{itemize}
+\end{frame}
+
+% ---------- 2:45 Merkle ----------
 \begin{frame}{Árbol de Merkle: muchas firmas con una sola clave pública}
   \begin{columns}[c]
     \column{0.5\textwidth}
@@ -112,12 +160,12 @@
       \draw[very thick, azul] (L2)--(d)--(a)--(r);
     \end{tikzpicture}
 
-    \scriptsize\textcolor{azul}{azul}: camino que recalcula el verificador;
-    \textcolor{orange!80!black}{naranjo}: hermanos incluidos en la firma
+    \scriptsize Firma con la clave 2. \textcolor{azul}{Azul}: camino que recalcula el verificador.
+    \textcolor{orange!80!black}{Naranjo}: hermanos que van en la firma.
     \column{0.5\textwidth}
     \begin{itemize}
-      \item $2^h$ claves WOTS. Cada hoja es el hash de una clave pública.
-      \item La \textbf{raíz} (32 B) es la clave pública global.
+      \item $2^h$ claves WOTS. Cada hoja es el hash de una clave pública WOTS.
+      \item La \textbf{raíz} (32 B) es la única clave pública que se publica.
       \item Firma $i$ = firma WOTS + su clave pública + $h$ hermanos + índice:
             \[|\sigma| = |\sigma_{\mathrm{WOTS}}| + 32 + 32h + 4\ \mathrm{B}\]
       \item \textbf{Con estado:} el firmante nunca debe repetir un índice. Con $h=4$ alcanza para 16 firmas.
@@ -125,11 +173,11 @@
   \end{columns}
 \end{frame}
 
-% ---------- 3:00 Hipótesis ----------
+% ---------- 3:30 Hipótesis ----------
 \begin{frame}{Hipótesis y objetivos}
   \begin{block}{Hipótesis}
     Un árbol de Merkle ($h=4$) con WOTS ($w=16$), escrito en Python puro, verifica en
-    \textbf{menos de 5 veces} el tiempo de ECDSA P-256 (en C), y su firma es
+    \textbf{menos de 5 veces} el tiempo de ECDSA P-256 (que corre en C), y su firma es
     \textbf{30 a 40 veces} más grande. Pasar de $w=4$ a $w=256$ deja la firma en
     \textbf{menos de un tercio} y multiplica los tiempos por \textbf{más de 10}.
   \end{block}
@@ -137,36 +185,38 @@
   implementada desde cero, frente a ECDSA P-256.
   \begin{itemize}
     \item Implementar Lamport, WOTS y Merkle con SHA-256, y comprobar que funcionan.
-    \item Medir tamaños y tiempos para $w\in\{4,16,256\}$.
+    \item Medir tamaños y tiempos de los tres, con $w\in\{4,16,256\}$, frente a ECDSA.
     \item Mostrar con un ataque que reutilizar una clave de un solo uso permite falsificar.
   \end{itemize}
 \end{frame}
 
-% ---------- 3:45 Metodología ----------
+% ---------- 4:15 Metodología ----------
 \begin{frame}{Metodología}
   \begin{columns}[T]
-    \column{0.55\textwidth}
+    \column{0.56\textwidth}
+    \footnotesize
     \begin{enumerate}
-      \item \textbf{Implementación:} Python 3.13 y \texttt{hashlib}, con la misma interfaz
-            \texttt{keygen}/\texttt{sign}/\texttt{verify}. ECDSA viene de \texttt{cryptography}.
-      \item \textbf{Validación:} se acepta una firma válida y se rechazan un mensaje alterado y otra clave.
-      \item \textbf{Medición:} $N = 10\,000$ repeticiones, 10 de calentamiento,
-            \texttt{perf\_counter}; media $\pm$ desviación estándar.
-      \item \textbf{Análisis:} cada parte de la hipótesis frente a su umbral, y el tiempo medido frente
-            al número teórico de hashes.
+      \item \textbf{Implementación:} Lamport, WOTS y Merkle, nuestros, en Python 3.13 con \texttt{hashlib}.
+            ECDSA viene de \texttt{cryptography}: se llama desde Python, pero calcula OpenSSL, \textbf{en C}.
+      \item \textbf{Validación:} cada esquema acepta una firma válida y rechaza un mensaje alterado y la
+            firma de otra clave. Merkle, además, rechaza la firma 17.
+      \item \textbf{Medición:} cada operación, $10\,000$ veces tras 10 de calentamiento; media $\pm$ desv.\ est.
+      \item \textbf{Análisis:} cada razón frente a su umbral; el tiempo frente a los hashes que predice
+            la teoría; el ataque, 1\,000 veces, frente a lo esperado.
     \end{enumerate}
     \column{0.42\textwidth}
     \begin{block}{Variables}
-      \small
-      \textbf{Independiente:} $w$\\
-      \textbf{Dependientes:} tamaños; tiempo de claves, firma y verificación\\
-      \textbf{Controladas:} SHA-256, $h=4$, $N$, versión de Python y equipo
-      (Ryzen 5 5600GT, 14 GiB, Ubuntu 26.04)
+      \scriptsize
+      \textbf{Independientes:} el esquema (Lamport, WOTS, Merkle, ECDSA) y $w$ (4, 16 o 256, en WOTS y Merkle).\\[3pt]
+      \textbf{Dependientes:} tamaño de la clave pública y de la firma (B); tiempo de generar el par de claves,
+      de firmar un mensaje y de verificar esa firma (ms).\\[3pt]
+      \textbf{Controladas:} función hash (SHA-256), altura del árbol ($h=4$), mensaje de prueba,
+      repeticiones ($N$), Python 3.13.16 y el mismo equipo (Ryzen 5 5600GT, 14 GiB, Ubuntu 26.04).
     \end{block}
   \end{columns}
 \end{frame}
 
-% ---------- 4:30 Video ----------
+% ---------- 5:00 Video ----------
 \begin{frame}{Prueba de concepto (video, 5 min)}
   \centering
   \Large\url{https://youtu.be/VIDEO} \pend{link}\\[1em]
@@ -188,63 +238,102 @@
   \end{columns}
 \end{frame}
 
-% ---------- 9:30 Resultados ----------
-\begin{frame}{Resultados ($N=10\,000$)}
-  \begin{columns}[c,onlytextwidth]
-    \column{0.37\textwidth}
+% ---------- 10:00 Resultados: tabla ----------
+\begin{frame}{Resultados: tamaño y tiempo de cada esquema ($N=10\,000$)}
+  \centering
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Esquema & Clave pública & Firma & Firma / ECDSA & Verificar & Verificar / ECDSA \\
+            & (B) & (B) & (veces) & (ms) & (veces) \\
+    \midrule
+    Lamport              & 16\,384 & 8\,192 & 128,0 & 0,126 & 2,0 \\
+    WOTS, $w=16$         & 32      & 2\,144 & 33,5  & 0,154 & 2,4 \\
+    Merkle, $w=4$        & 32      & 4\,420 & 69,1  & 0,098 & 1,5 \\
+    \rowcolor{azul!15}
+    Merkle, $w=16$       & 32      & 2\,308 & 36,1  & 0,163 & 2,5 \\
+    Merkle, $w=256$      & 32      & 1\,252 & 19,6  & 1,270 & 19,7 \\
+    ECDSA P-256          & 64      & 64     & 1     & 0,064 & 1 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \begin{itemize}
+    \item \textbf{De Lamport a WOTS:} la firma baja de 8\,192 a 2\,144 B y la clave pública, de 16\,384 a 32 B,
+          con un tiempo de verificación parecido.
+    \item \textbf{De WOTS a Merkle:} la firma crece solo 164 B y a cambio se pueden hacer 16 firmas con una clave.
+    \item Salvo con $w=256$, verificar cuesta entre 1,5 y 2,5 veces lo que cuesta ECDSA.
+  \end{itemize}
+\end{frame}
+
+% ---------- 10:45 Resultados: figuras ----------
+\begin{frame}{Resultados: efecto de $w$ en Merkle}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{tamano_tiempo_w.pdf}\\
-    \scriptsize (a) efecto de $w$
-    \column{0.37\textwidth}
+    \includegraphics[height=0.66\textheight,keepaspectratio]{tamano_tiempo_w.pdf}\\[2pt]
+    \parbox{0.92\linewidth}{\centering\small\textbf{(a)} Al subir $w$, la firma se achica y los tiempos suben.}
+    \column{0.5\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{comparacion_ecdsa.pdf}\\
-    \scriptsize (b) frente a ECDSA
-    \column{0.24\textwidth}
-    \small
-    \textbf{Merkle, $w=16$}
-    \begin{itemize}
-      \item Firma: 2\,308 B\\(ECDSA: 64 B)
-      \item Verificar: 0,163 ms\\(ECDSA: 0,064 ms)
-      \item Generar el árbol: 5,3 ms
-    \end{itemize}
+    \includegraphics[height=0.66\textheight,keepaspectratio]{comparacion_ecdsa.pdf}\\[2pt]
+    \parbox{0.92\linewidth}{\centering\small\textbf{(b)} Frente a ECDSA, con $w=16$ las dos razones caen en las bandas verdes de la hipótesis.}
   \end{columns}
 \end{frame}
 
-% ---------- 10:15 Contraste ----------
+% ---------- 11:30 Contraste ----------
 \begin{frame}{Contraste con la hipótesis: se cumplen las 4 partes}
   \centering
-  \begin{tabular}{llll}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrc}
     \toprule
-    Parte de la hipótesis & Umbral (veces) & Medido (veces) & \\
+    Medida & Se compara & Esperado & Medido & ¿Se cumple? \\
+           &            & (veces) & (veces) & \\
     \midrule
-    Verificar, $w=16$ / ECDSA       & $< 5$       & $2{,}5$  & \ok \\
-    Firma, $w=16$ / ECDSA           & $30$–$40$   & $36{,}1$ & \ok \\
-    Firma, $w=256$ / $w=4$          & $< 1/3$     & $0{,}28$ & \ok \\
-    Firmar y verificar, $w=256$ / $w=4$ & $> 10$  & $12{,}9$ & \ok \\
+    Tiempo de verificar          & Merkle ($w=16$) vs.\ ECDSA & menos de 5    & 2,5  & \ok \\
+    Tamaño de la firma           & Merkle ($w=16$) vs.\ ECDSA & entre 30 y 40 & 36,1 & \ok \\
+    Tamaño de la firma           & $w=256$ vs.\ $w=4$         & menos de 0,33 & 0,28 & \ok \\
+    Tiempo de firmar y verificar & $w=256$ vs.\ $w=4$         & más de 10     & 12,9 & \ok \\
     \bottomrule
   \end{tabular}
+
   \vspace{1em}
   \begin{itemize}
-    \item \textbf{Predicción y medición:} los hashes crecen 21,2 veces (de 204,5 a 4\,340), pero el tiempo
-          solo 12,9. Cada cadena tiene un costo fijo del intérprete, y con $w=4$ hay muchas.
-    \item ECDSA corre en C y Merkle en Python puro, así que la comparación \textbf{favorece a ECDSA}:
-          el 2,5 es conservador. La dispersión fue de 2 a 5\,\% de la media.
+    \item \textbf{Teoría y medición:} de $w=4$ a $w=256$, la teoría predice 21,2 veces más hashes,
+          pero el tiempo creció 12,9 veces. Python cobra un costo fijo por cada cadena, y con $w=4$
+          hay 133 cadenas, contra 34 con $w=256$.
+    \item \textbf{Comparación justa:} ECDSA corre en C y lo nuestro en Python puro, así que la comparación
+          favorece a ECDSA. Aun así, Merkle verifica en solo 2,5 veces su tiempo.
   \end{itemize}
 \end{frame}
 
-% ---------- 10:45 Ataque ----------
-\begin{frame}{Ataque a Lamport: reutilizar la clave permite falsificar}
+% ---------- 12:15 Ataque ----------
+\begin{frame}{Ataque a Lamport: por qué una clave de un solo uso no se reutiliza}
   \centering
-  \includegraphics[width=0.9\linewidth,height=0.6\textheight,keepaspectratio]{ataque_lamport.pdf}
-  \begin{itemize}
-    \small
-    \item Con $k=6$ firmas observadas quedan $\approx256/2^{k-1}=8$ bits sin controlar (medido: 7,9).
-    \item Esperado: $(1+2^{1-k})^{256}\approx2\,640$ intentos de media; medido: mediana 117, media 2\,262.
-          Los 1\,000 ensayos tardan 3,4 s en total.
-  \end{itemize}
+  \includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{ataque_lamport.pdf}
+
+  \vspace{0.3em}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \centering\scriptsize
+    \begin{tabular}{lrr}
+      \toprule
+      $k=6$ firmas, 1\,000 ensayos & Esperado & Medido \\
+      \midrule
+      Bits sin controlar (media) & 8 & 7,9 \\
+      Intentos (media) & 2\,640 & 2\,262 \\
+      Intentos (mediana) & -- & 117 \\
+      Firmas falsas aceptadas & -- & 1\,000 \\
+      \bottomrule
+    \end{tabular}
+    \column{0.46\textwidth}
+    \footnotesize
+    \textbf{Por qué importa:} Lamport y WOTS son la base de Merkle. Con 6 firmas, el atacante falsificó
+    siempre, en 3,4 ms. Por eso Merkle usa cada clave una sola vez y el firmante debe
+    \textbf{guardar el estado}.
+  \end{columns}
 \end{frame}
 
-% ---------- 11:30 Limitaciones ----------
+% ---------- 13:00 Limitaciones ----------
 \begin{frame}{Limitaciones: frente al estándar FIPS 205}
   \begin{columns}[c,onlytextwidth]
     \column{0.55\textwidth}
@@ -253,19 +342,22 @@
     \column{0.43\textwidth}
     \small
     \begin{itemize}
-      \item Nuestra firma es 3,4 veces más pequeña que la de SLH-DSA-128s, pero no es una comparación justa:
-            usamos $n=32$, como la 256s (29\,792 B).
+      \item Nuestro Merkle firma con 2\,308 B, 3,4 veces menos que SLH-DSA-128s. Pero no es una comparación
+            justa: usamos $n=32$, como la 256s (29\,792 B).
       \item Nuestro árbol firma \textbf{16} mensajes y necesita estado. SLH-DSA firma hasta $2^{64}$ sin estado.
+      \item Lamport (8\,192 B) supera a SLH-DSA-128s y sirve para \textbf{una sola} firma.
       \item Incluso la firma estandarizada más compacta mide 123 veces la de ECDSA.
     \end{itemize}
   \end{columns}
 \end{frame}
 
-% ---------- 12:00 Conclusiones ----------
+% ---------- 13:45 Conclusiones ----------
 \begin{frame}{Conclusiones}
   \begin{itemize}
     \item En tiempo, una firma basada en hash es viable: verificar cuesta solo 2,5 veces lo que cuesta ECDSA,
           incluso en Python puro.
+    \item Cada esquema resuelve un problema del anterior: WOTS achica la firma de Lamport a la cuarta parte,
+          y Merkle permite 16 firmas con una clave pública de 32 B.
     \item El precio real es el \textbf{tamaño}: con $w=16$, la firma es 36 veces más grande.
     \item $w$ decide el equilibrio: con $w=256$ la firma baja a 1\,252 B, pero verificar es
           unas 13 veces más lento.
@@ -276,10 +368,11 @@
   \textbf{Trabajo futuro:} probar W-OTS+ y SLH-DSA (sin estado), y una versión en C.
 \end{frame}
 
-% ---------- 12:45 Cierre ----------
+% ---------- 14:30 Cierre ----------
 \begin{frame}
   \centering
   {\Large ¡Gracias! ¿Preguntas?}\\[1.5em]
+  \qrcode[height=3cm]{https://github.com/josue-fourier/Tareas-TEL252-Crypto-2026-2/tree/main/Proyecto/codigo}\\[0.6em]
   \scriptsize Código: \url{https://github.com/josue-fourier/Tareas-TEL252-Crypto-2026-2/tree/main/Proyecto/codigo}
 \end{frame}
 
@@ -292,7 +385,7 @@
     \item Grover, L. K. (1996). A fast quantum mechanical algorithm for database search. \emph{STOC}.
     \item NIST (2020). \emph{SP 800-208: Recommendation for stateful hash-based signature schemes}.
     \item NIST (2024). \emph{FIPS 205: Stateless hash-based digital signature standard}.
-    \item NIST (2024). \emph{IR 8547 (borrador): Transition to post-quantum cryptography standards}.
+    \item NIST (2026). \emph{IR 8547: Transition to post-quantum cryptography standards}.
   \end{itemize}
 \end{frame}
 
@@ -306,6 +399,10 @@
     Esquema & Generar claves & Firmar & Verificar & Verif./ECDSA \\
             & (ms) & (ms) & (ms) & (veces) \\
     \midrule
+    Lamport        & 0,512 $\pm$ 0,020  & 0,040 $\pm$ 0,003 & 0,126 $\pm$ 0,009 & 2,0 \\
+    WOTS $w=4$     & 0,220 $\pm$ 0,007  & 0,081 $\pm$ 0,004 & 0,090 $\pm$ 0,004 & 1,4 \\
+    WOTS $w=16$    & 0,328 $\pm$ 0,013  & 0,152 $\pm$ 0,009 & 0,154 $\pm$ 0,009 & 2,4 \\
+    WOTS $w=256$   & 2,350 $\pm$ 0,079  & 1,103 $\pm$ 0,045 & 1,243 $\pm$ 0,049 & 19,3 \\
     Merkle $w=4$   & 3,415 $\pm$ 0,065  & 0,087 $\pm$ 0,005 & 0,098 $\pm$ 0,004 & 1,5 \\
     Merkle $w=16$  & 5,251 $\pm$ 0,093  & 0,158 $\pm$ 0,006 & 0,163 $\pm$ 0,008 & 2,5 \\
     Merkle $w=256$ & 38,168 $\pm$ 0,631 & 1,124 $\pm$ 0,029 & 1,270 $\pm$ 0,033 & 19,7 \\
@@ -314,7 +411,7 @@
   \end{tabular}
   \vspace{1em}
 
-  \small Tamaños de firma: Merkle 4\,420 / 2\,308 / 1\,252 B ($w=4/16/256$); ECDSA 64 B ($r\Vert s$).
+  \small Tamaños de firma: Lamport 8\,192 B; WOTS 4\,256 / 2\,144 / 1\,088 B y Merkle 4\,420 / 2\,308 / 1\,252 B ($w=4/16/256$); ECDSA 64 B ($r\Vert s$).
 \end{frame}
 
 \end{document}
