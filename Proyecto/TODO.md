@@ -12,11 +12,11 @@ Firmas basadas en hash frente a ECDSA. Presentamos el **mié 2-dic** (segundo d�
 Actualizado: 1-dic.
 
 ## Lo que falta (en orden)
-1. **Video de 5 min:** grabarlo con `python demo.py --pausa`, publicarlo y poner el link en `\urlvideo` (informe) y en la lámina 7. Es lo único que bloquea la entrega.
-2. **Ensayo de 15 min:** intro de 3 a 5 min (láminas 1 a 6), video de 5 min, y resultados, ataque, limitaciones y conclusiones en máximo 7 min (láminas 8 a 12). Cronometrar: con las 2 láminas nuevas, el bloque final puede pasarse.
+1. **Video de 5 min:** Bastián lo grabó y lo está editando (listo hoy 1-dic). Falta publicarlo y poner el link en `\urlvideo` (informe) y en la lámina 7. Es lo único que bloquea la entrega.
+2. **Ensayo de 15 min (hoy en la noche, si se puede):** intro de 3 a 5 min (láminas 1 a 6), video de 5 min, y resultados, ataque, limitaciones y conclusiones en máximo 7 min (láminas 8 a 12). Cronometrar: con las 2 láminas nuevas, el bloque final puede pasarse.
 3. **Retroalimentación cruzada (2-dic):** acordar el grupo, darnos y recibir comentarios, y llenar el anexo A (tablas con `\pend`).
-4. **Revisión entre todos:** introducción y metodología (Cristian), diapositivas (Seba), y conclusión y limitaciones (todos).
-5. **Entrega:** `\borradorfalse` en los dos `main.tex`, comprobar que no quede ningún `\pend{`, compilar y subir el PDF.
+4. ~~Revisión entre todos~~: aprobada (1-dic). Redacción pulida y unidades en todos los encabezados de tabla.
+5. **Entrega (2-dic, cuando esté todo):** `\borradorfalse` en los dos `main.tex`, comprobar que no quede ningún `\pend{`, compilar y subir el PDF.
 
 **Revisión de consistencia (1-dic, Claude):** cuadran entre sí los números del informe, las láminas, el README, `resultados.json` y `ataque_resultados.json`, y la demo (7 bits fijos, 130 intentos). Pasan las 10 pruebas. Corregido: «Standards y Technology» en las referencias del NIST, fecha de la portada (diciembre) y cita de W-OTS+ (Hülsing, 2013).
 
