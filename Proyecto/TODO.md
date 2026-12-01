@@ -21,7 +21,7 @@ Actualizado: 29-nov.
 - [x] Resultados del informe: Tablas 1 y 2 y Figura 1 (P2)
 - [x] Análisis: contraste con la hipótesis (las 4 partes se cumplen), predicción frente a medición y variabilidad (P2)
 - [x] PoC de Merkle: 16 firmas, mensaje alterado, firma de otro árbol y firma #17 rechazada (P2)
-- [x] Borrador de la presentación Beamer (`presentacion/main.tex`, 13 láminas)
+- [x] Borrador de la presentación Beamer (`presentacion/main.tex`, 15 láminas)
 - [x] Pruebas (10) y `demo.py` verificados en el servidor (29-nov)
 
 ## Pendiente
@@ -49,6 +49,7 @@ Actualizado: 29-nov.
 ### P2 y P4
 - [x] Análisis: "Limitaciones y contexto" (IR 8547 y 2035; frente a SLH-DSA-128s y 256s; 123 veces ECDSA). Revisarlo entre todos
 - [x] Ataque a Lamport repetido 1 000 veces (`codigo/ataque_bench.py`, `codigo/ataque_resultados.json`): resultado en el informe y en la lámina de conclusiones
+- [x] Láminas nuevas con figuras: ataque a Lamport (distribución de 1 000 ensayos) y limitaciones frente a FIPS 205 (`codigo/figuras_presentacion.py`, 1-dic)
 - [ ] Conclusión: borrador listo (29-nov), revisarla entre todos
 - [x] Valor esperado teórico del ataque, (1 + 2^(1-k))^256 ≈ 2 640 intentos, en el informe
 
