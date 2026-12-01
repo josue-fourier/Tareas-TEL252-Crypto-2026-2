@@ -59,6 +59,7 @@ Actualizado: 1-dic.
 ### P2 y P4
 - [x] Análisis: "Limitaciones y contexto" (IR 8547 y 2035; frente a SLH-DSA-128s y 256s; 123 veces ECDSA). Revisarlo entre todos
 - [x] Ataque a Lamport repetido 1 000 veces (`codigo/ataque_bench.py`, `codigo/ataque_resultados.json`): resultado en el informe y en la lámina de conclusiones
+- [x] Lámina de cierre con QR al repo y QR a la demo web publicada (https://josnic.cl/es/demos/firmas-hash/), 1-dic
 - [x] Lamport en todo el estudio (1-dic): tiempos de Lamport y WOTS medidos (`codigo/bench_ots.py`), en la Tabla 2, en resultados, en la conclusión y en la figura de FIPS 205; lámina propia de Lamport; WOTS con ejemplo concreto; metodología, variables, resultados, contraste y ataque más claros; QR al repo; IR 8547 final (oct-2026)
 - [x] Láminas nuevas con figuras: ataque a Lamport (distribución de 1 000 ensayos) y limitaciones frente a FIPS 205 (`codigo/figuras_presentacion.py`, 1-dic)
 - [ ] Conclusión: borrador listo (29-nov), revisarla entre todos
