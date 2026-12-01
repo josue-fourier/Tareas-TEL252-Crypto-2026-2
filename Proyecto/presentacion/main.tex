@@ -32,7 +32,8 @@
 \subtitle{El costo de resistir al cuántico}
 \author{Equipo Hashquantum (grupo 12)\\[2pt]
   \small Josué Leiva \;·\; Sebastián Moya \;·\; Cristian Pizarro \;·\; Bastián Reyes}
-\institute{TEL252 Criptografía y Seguridad de la Información\\Universidad Técnica Federico Santa María}
+\institute{TEL252 Criptografía y Seguridad de la Información\\Universidad Técnica Federico Santa María\\[4pt]
+  Docente: Berioska Contreras}
 \date{}
 
 \begin{document}
@@ -45,15 +46,16 @@
 % ---------- 0:15 Problema ----------
 \begin{frame}{Problema: las firmas actuales no resisten un computador cuántico}
   \begin{itemize}
-    \item RSA, DSA y ECDSA se basan en factorizar enteros y en el logaritmo discreto.
-    \item El algoritmo de \textbf{Shor} resuelve ambos en tiempo polinomial: alargar las claves no basta.
-    \item El NIST (IR 8547) propone \textbf{dejar de permitir} ECDSA y RSA después de \textbf{2035}.
+    \item RSA, DSA y ECDSA son seguras porque factorizar enteros y calcular logaritmos discretos es difícil.
+    \item El algoritmo de \textbf{Shor} resuelve ambos problemas en tiempo polinomial. Alargar las claves no sirve.
+    \item Por eso el NIST (IR 8547) propone \textbf{dejar de permitir} ECDSA y RSA después de \textbf{2035}.
   \end{itemize}
   \vspace{0.8em}
   \begin{block}{Alternativa: firmas basadas en hash}
-    Su seguridad depende \textbf{solo} de la función hash (SHA-256). Grover la debilita de forma
-    cuadrática: una preimagen sigue costando $\sim2^{128}$ operaciones.
-    Estandarizadas en SP 800-208 (XMSS, LMS) y FIPS 205 (SLH-DSA).
+    Solo necesitan una función hash segura, como SHA-2 o SHA-3 (aquí usamos SHA-256).
+    El algoritmo de Grover acelera la búsqueda de preimágenes, pero solo de forma cuadrática:
+    con un resumen de 256 bits, encontrar una sigue costando unas $2^{128}$ operaciones.
+    El NIST ya las estandarizó: XMSS y LMS (SP 800-208) y SLH-DSA (FIPS 205).
   \end{block}
   \vspace{0.4em}
   \centering\textbf{¿Cuánto cuesta esa seguridad en tamaño y en tiempo?}
@@ -81,12 +83,12 @@
   \end{tikzpicture}
   \vspace{0.6em}
   \begin{itemize}
-    \item El resumen $H(m)$ se parte en $\ell_1$ dígitos en base $w$; una suma de control ($\ell_2$ dígitos)
-          impide avanzar en las cadenas.
+    \item El resumen $H(m)$ se divide en $\ell_1$ dígitos en base $w$. Una suma de control ($\ell_2$ dígitos)
+          impide avanzar en las cadenas para falsificar.
     \item $|\sigma_{\mathrm{WOTS}}| = 32\,\ell$ bytes, con $\ell = \ell_1+\ell_2$: \;
           $w=4 \to \ell=133$, \; $w=16 \to 67$, \; $w=256 \to 34$.
-    \item \textbf{Compromiso:} más $w$ = menos cadenas (firma chica), pero cadenas más largas (más cómputo).
-    \item Es de \textbf{un solo uso}: firmar dos veces con la misma clave filtra secretos.
+    \item \textbf{Compromiso:} con más $w$ hay menos cadenas (firma más pequeña), pero cada una es más larga (más cómputo).
+    \item Es de \textbf{un solo uso}: si se firma dos veces con la misma clave, se filtran secretos.
   \end{itemize}
 \end{frame}
 
@@ -114,11 +116,11 @@
     \textcolor{orange!80!black}{naranjo}: hermanos incluidos en la firma
     \column{0.5\textwidth}
     \begin{itemize}
-      \item $2^h$ claves WOTS; cada hoja es el hash de una clave pública.
+      \item $2^h$ claves WOTS. Cada hoja es el hash de una clave pública.
       \item La \textbf{raíz} (32 B) es la clave pública global.
       \item Firma $i$ = firma WOTS + su clave pública + $h$ hermanos + índice:
             \[|\sigma| = |\sigma_{\mathrm{WOTS}}| + 32 + 32h + 4\ \mathrm{B}\]
-      \item \textbf{Con estado:} el firmante nunca debe repetir un índice; con $h=4$ son 16 firmas.
+      \item \textbf{Con estado:} el firmante nunca debe repetir un índice. Con $h=4$ alcanza para 16 firmas.
     \end{itemize}
   \end{columns}
 \end{frame}
@@ -126,17 +128,17 @@
 % ---------- 3:00 Hipótesis ----------
 \begin{frame}{Hipótesis y objetivos}
   \begin{block}{Hipótesis}
-    Un árbol de Merkle ($h=4$) con WOTS ($w=16$), en Python puro, verifica en
-    \textbf{menos de 5 veces} el tiempo de ECDSA P-256 (en C), con una firma
-    \textbf{30 a 40 veces} más grande. Pasar de $w=4$ a $w=256$ reduce la firma a
-    \textbf{menos de un tercio} y multiplica por \textbf{más de 10} los tiempos.
+    Un árbol de Merkle ($h=4$) con WOTS ($w=16$), escrito en Python puro, verifica en
+    \textbf{menos de 5 veces} el tiempo de ECDSA P-256 (en C), y su firma es
+    \textbf{30 a 40 veces} más grande. Pasar de $w=4$ a $w=256$ deja la firma en
+    \textbf{menos de un tercio} y multiplica los tiempos por \textbf{más de 10}.
   \end{block}
-  \textbf{Objetivo general:} medir el costo en tamaño y tiempo de una firma basada en hash
+  \textbf{Objetivo general:} medir cuánto cuesta, en tamaño y en tiempo, una firma basada en hash
   implementada desde cero, frente a ECDSA P-256.
   \begin{itemize}
-    \item Implementar Lamport, WOTS y Merkle con SHA-256, y validarlos.
+    \item Implementar Lamport, WOTS y Merkle con SHA-256, y comprobar que funcionan.
     \item Medir tamaños y tiempos para $w\in\{4,16,256\}$.
-    \item Demostrar con un ataque que reutilizar una clave de un solo uso permite falsificar.
+    \item Mostrar con un ataque que reutilizar una clave de un solo uso permite falsificar.
   \end{itemize}
 \end{frame}
 
@@ -145,13 +147,13 @@
   \begin{columns}[T]
     \column{0.55\textwidth}
     \begin{enumerate}
-      \item \textbf{Implementación:} Python 3.13 + \texttt{hashlib}; interfaz común
-            \texttt{keygen}/\texttt{sign}/\texttt{verify}. ECDSA desde \texttt{cryptography}.
-      \item \textbf{Validación:} firma válida acepta; mensaje alterado y otra clave rechazan.
+      \item \textbf{Implementación:} Python 3.13 y \texttt{hashlib}, con la misma interfaz
+            \texttt{keygen}/\texttt{sign}/\texttt{verify}. ECDSA viene de \texttt{cryptography}.
+      \item \textbf{Validación:} se acepta una firma válida y se rechazan un mensaje alterado y otra clave.
       \item \textbf{Medición:} $N = 10\,000$ repeticiones, 10 de calentamiento,
             \texttt{perf\_counter}; media $\pm$ desviación estándar.
-      \item \textbf{Análisis:} cada parte de la hipótesis contra su umbral, y tiempo medido contra
-            número teórico de hashes.
+      \item \textbf{Análisis:} cada parte de la hipótesis frente a su umbral, y el tiempo medido frente
+            al número teórico de hashes.
     \end{enumerate}
     \column{0.42\textwidth}
     \begin{block}{Variables}
@@ -213,39 +215,68 @@
   \centering
   \begin{tabular}{llll}
     \toprule
-    Parte de la hipótesis & Umbral & Medido & \\
+    Parte de la hipótesis & Umbral (veces) & Medido (veces) & \\
     \midrule
-    Verificar, $w=16$ / ECDSA       & $< 5\times$        & $2{,}5\times$  & \ok \\
-    Firma, $w=16$ / ECDSA           & $30$–$40\times$    & $36{,}1\times$ & \ok \\
-    Firma, $w=256$ / $w=4$          & $< 1/3$            & $0{,}28$       & \ok \\
-    Firmar y verificar, $w=256$ / $w=4$ & $> 10\times$   & $12{,}9\times$ & \ok \\
+    Verificar, $w=16$ / ECDSA       & $< 5$       & $2{,}5$  & \ok \\
+    Firma, $w=16$ / ECDSA           & $30$–$40$   & $36{,}1$ & \ok \\
+    Firma, $w=256$ / $w=4$          & $< 1/3$     & $0{,}28$ & \ok \\
+    Firmar y verificar, $w=256$ / $w=4$ & $> 10$  & $12{,}9$ & \ok \\
     \bottomrule
   \end{tabular}
   \vspace{1em}
   \begin{itemize}
-    \item \textbf{Predicción vs medición:} los hashes crecen $21{,}2\times$ (204,5 $\to$ 4\,340), pero el
-          tiempo solo $12{,}9\times$: el intérprete agrega un costo fijo por cadena que pesa más con $w=4$.
-    \item ECDSA corre en C y Merkle en Python puro: la comparación \textbf{favorece a ECDSA}, así que
-          $2{,}5\times$ es conservador. Dispersión: 2–5\,\% de la media.
+    \item \textbf{Predicción y medición:} los hashes crecen 21,2 veces (de 204,5 a 4\,340), pero el tiempo
+          solo 12,9. Cada cadena tiene un costo fijo del intérprete, y con $w=4$ hay muchas.
+    \item ECDSA corre en C y Merkle en Python puro, así que la comparación \textbf{favorece a ECDSA}:
+          el 2,5 es conservador. La dispersión fue de 2 a 5\,\% de la media.
   \end{itemize}
 \end{frame}
 
-% ---------- 11:00 Conclusiones ----------
+% ---------- 10:45 Ataque ----------
+\begin{frame}{Ataque a Lamport: reutilizar la clave permite falsificar}
+  \centering
+  \includegraphics[width=0.9\linewidth,height=0.6\textheight,keepaspectratio]{ataque_lamport.pdf}
+  \begin{itemize}
+    \small
+    \item Con $k=6$ firmas observadas quedan $\approx256/2^{k-1}=8$ bits sin controlar (medido: 7,9).
+    \item Esperado: $(1+2^{1-k})^{256}\approx2\,640$ intentos de media; medido: mediana 117, media 2\,262.
+          Los 1\,000 ensayos tardan 3,4 s en total.
+  \end{itemize}
+\end{frame}
+
+% ---------- 11:30 Limitaciones ----------
+\begin{frame}{Limitaciones: frente al estándar FIPS 205}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{firmas_fips205.pdf}
+    \column{0.43\textwidth}
+    \small
+    \begin{itemize}
+      \item Nuestra firma es 3,4 veces más pequeña que la de SLH-DSA-128s, pero no es una comparación justa:
+            usamos $n=32$, como la 256s (29\,792 B).
+      \item Nuestro árbol firma \textbf{16} mensajes y necesita estado. SLH-DSA firma hasta $2^{64}$ sin estado.
+      \item Incluso la firma estandarizada más compacta mide 123 veces la de ECDSA.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ---------- 12:00 Conclusiones ----------
 \begin{frame}{Conclusiones}
   \begin{itemize}
-    \item Una firma basada en hash es viable en tiempo: verificar cuesta solo $2{,}5\times$ ECDSA,
+    \item En tiempo, una firma basada en hash es viable: verificar cuesta solo 2,5 veces lo que cuesta ECDSA,
           incluso en Python puro.
-    \item El precio real es el \textbf{tamaño}: $36\times$ más bytes con $w=16$.
-    \item $w$ es la perilla del compromiso: $w=256$ achica la firma a 1\,252 B, pero verifica
-          $\sim$13 veces más lento.
-    \item El \textbf{estado} es crítico: reutilizar una clave de un solo uso permite falsificar
-          con solo 6 firmas observadas (1\,000 de 1\,000 ensayos, mediana de 117 intentos), y Merkle debe rechazar índices agotados.
+    \item El precio real es el \textbf{tamaño}: con $w=16$, la firma es 36 veces más grande.
+    \item $w$ decide el equilibrio: con $w=256$ la firma baja a 1\,252 B, pero verificar es
+          unas 13 veces más lento.
+    \item El \textbf{estado} es lo más delicado. Con solo 6 firmas de la misma clave, el ataque falsificó
+          en los 1\,000 ensayos (mediana de 117 intentos). Por eso Merkle debe rechazar los índices agotados.
   \end{itemize}
   \vspace{0.6em}
-  \textbf{Trabajo futuro:} W-OTS+, SLH-DSA (sin estado) e implementación en C.
+  \textbf{Trabajo futuro:} probar W-OTS+ y SLH-DSA (sin estado), y una versión en C.
 \end{frame}
 
-% ---------- 11:45 Cierre ----------
+% ---------- 12:45 Cierre ----------
 \begin{frame}
   \centering
   {\Large ¡Gracias! ¿Preguntas?}\\[1.5em]
@@ -255,6 +286,7 @@
 \begin{frame}{Referencias}
   \scriptsize
   \begin{itemize}
+    \item Lamport, L. (1979). Constructing digital signatures from a one way function. \emph{SRI CSL-98}.
     \item Merkle, R. C. (1989). A certified digital signature. \emph{CRYPTO '89}.
     \item Shor, P. W. (1994). Algorithms for quantum computation. \emph{FOCS}.
     \item Grover, L. K. (1996). A fast quantum mechanical algorithm for database search. \emph{STOC}.
@@ -266,12 +298,13 @@
 
 % ---------- Respaldo (para preguntas) ----------
 \appendix
-\begin{frame}{Respaldo: tiempos por operación (ms, media $\pm$ desv. est.)}
+\begin{frame}{Respaldo: tiempos por operación (media $\pm$ desv. est.)}
   \centering
   \small
   \begin{tabular}{lrrrr}
     \toprule
     Esquema & Generar claves & Firmar & Verificar & Verif./ECDSA \\
+            & (ms) & (ms) & (ms) & (veces) \\
     \midrule
     Merkle $w=4$   & 3,415 $\pm$ 0,065  & 0,087 $\pm$ 0,005 & 0,098 $\pm$ 0,004 & 1,5 \\
     Merkle $w=16$  & 5,251 $\pm$ 0,093  & 0,158 $\pm$ 0,006 & 0,163 $\pm$ 0,008 & 2,5 \\

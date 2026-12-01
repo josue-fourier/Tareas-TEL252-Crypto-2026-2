@@ -15,7 +15,8 @@ Proyecto/
     ├── bench.ipynb          Benchmark vs ECDSA P-256, PoC de Merkle y gráficos
     ├── resultados.json      Medias y desviaciones del benchmark (N=10000)
     ├── ataque_bench.py      Ataque a Lamport: corrida de la demo + 1000 ensayos con claves y mensajes distintos
-    └── ataque_resultados.json  Resultado de ataque_bench.py (bits fijos, intentos, firmas aceptadas)
+    ├── ataque_resultados.json  Resultado de ataque_bench.py (bits fijos, intentos, firmas aceptadas)
+    └── figuras_presentacion.py Figuras extra de la presentación (ataque y FIPS 205) en ../informe-tel252/figuras
 ```
 
 ## Ejecutar (desde `codigo/`)
