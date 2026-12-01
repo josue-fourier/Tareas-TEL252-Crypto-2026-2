@@ -1,6 +1,6 @@
 # TODO del proyecto TEL252
 
-Firmas basadas en hash frente a ECDSA. La presentación es el **lun 30-nov o el mié 2-dic**; el día lo asigna la profesora. Mientras tanto, preparamos para el lunes.
+Firmas basadas en hash frente a ECDSA. Presentamos el **mié 2-dic** (segundo día). La retroalimentación cruzada la hacemos ese mismo día, idealmente.
 
 | Rol | Persona | Qué le toca |
 |---|---|---|
@@ -9,7 +9,16 @@ Firmas basadas en hash frente a ECDSA. La presentación es el **lun 30-nov o el 
 | P3 | Sebastián Moya | Marco teórico y diapositivas |
 | P4 | Cristian Pizarro | Informe y coordinación |
 
-Actualizado: 29-nov.
+Actualizado: 1-dic.
+
+## Lo que falta (en orden)
+1. **Video de 5 min:** grabarlo con `python demo.py --pausa`, publicarlo y poner el link en `\urlvideo` (informe) y en la lámina 7. Es lo único que bloquea la entrega.
+2. **Ensayo de 15 min:** intro de 3 a 5 min (láminas 1 a 6), video de 5 min, y resultados, ataque, limitaciones y conclusiones en máximo 7 min (láminas 8 a 12). Cronometrar: con las 2 láminas nuevas, el bloque final puede pasarse.
+3. **Retroalimentación cruzada (2-dic):** acordar el grupo, darnos y recibir comentarios, y llenar el anexo A (tablas con `\pend`).
+4. **Revisión entre todos:** introducción y metodología (Cristian), diapositivas (Seba), y conclusión y limitaciones (todos).
+5. **Entrega:** `\borradorfalse` en los dos `main.tex`, comprobar que no quede ningún `\pend{`, compilar y subir el PDF.
+
+**Revisión de consistencia (1-dic, Claude):** cuadran entre sí los números del informe, las láminas, el README, `resultados.json` y `ataque_resultados.json`, y la demo (7 bits fijos, 130 intentos). Pasan las 10 pruebas. Corregido: «Standards y Technology» en las referencias del NIST, fecha de la portada (diciembre) y cita de W-OTS+ (Hülsing, 2013).
 
 ## Ya hecho
 - [x] Repartir roles
@@ -45,6 +54,7 @@ Actualizado: 29-nov.
 - [ ] Revisar la introducción y la metodología
 - [x] Roles USM de los 4 integrantes en la portada del informe. Equipo: **Hashquantum (grupo 12)**
 - [ ] Revisión final y PDF de entrega (`\borradorfalse`)
+- [x] Páginas: con la cita nueva, cuerpo + referencias siguen en 7 (págs. 3 a 9) y el anexo en la 10 (1-dic)
 
 ### P2 y P4
 - [x] Análisis: "Limitaciones y contexto" (IR 8547 y 2035; frente a SLH-DSA-128s y 256s; 123 veces ECDSA). Revisarlo entre todos
@@ -69,6 +79,6 @@ cd Proyecto/presentacion   && latexmk -pdf main.tex
 ```
 
 - **Modo borrador:** el informe y la presentación tienen `\borradortrue`. Con eso, cada `\pend{...}` se ve en **rojo** y marca lo que falta. Para entregar, cambien a `\borradorfalse` en los dos `main.tex` (informe, línea ~20; presentación, en el preámbulo). Antes de entregar, busquen que no quede ningún `\pend{` con contenido real.
-- **Figuras:** las genera `codigo/bench.ipynb` directo en `informe-tel252/figuras/`, y la presentación las toma de ahí.
+- **Figuras:** `codigo/bench.ipynb` (resultados) y `codigo/figuras_presentacion.py` (ataque y FIPS 205) las generan directo en `informe-tel252/figuras/`, y la presentación las toma de ahí.
 - **Archivos generados:** los auxiliares y los `main.pdf` están en `.gitignore`. No los suban.
 - **Git:** antes de editar, hagan `git pull`. Hagan commits chicos para no pisarse.
