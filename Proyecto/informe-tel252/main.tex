@@ -34,6 +34,7 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{subcaption}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -66,7 +67,7 @@
 % --- Datos del proyecto -----------------------------------------------
 \newcommand{\titulo}{Firmas basadas en hash vs.\ ECDSA: el costo de resistir al cuántico}
 \newcommand{\urlcodigo}{\url{https://github.com/josue-fourier/Tareas-TEL252-Crypto-2026-2/tree/main/Proyecto/codigo}}
-\newcommand{\urlvideo}{\url{https://youtu.be/VIDEO}}             % <- reemplazar
+\newcommand{\urlvideo}{\href{https://drive.google.com/file/d/1EmPPpU11mxcHJ5W-hWyyiSectAkFmvWV/view}{disponible en Google Drive}}
 
 \begin{document}
 
@@ -257,7 +258,7 @@ Con $w=16$, la firma del árbol de Merkle mide 2\,308 bytes, 36,1 veces la de EC
 \section{Conclusión}
 % Responsables: P2 y P4. Presupuesto: ~0,25 página.
 % =====================================================================
-Una firma basada en hash es viable en tiempo, pero cara en tamaño. Con $w=16$, el árbol de Merkle verifica en 2,5 veces el tiempo de ECDSA P-256, aun en Python puro, pero su firma es 36 veces más grande (2\,308 frente a 64 bytes). Se cumplieron las cuatro partes de la hipótesis. Cada esquema corrige un problema del anterior: WOTS deja la firma de Lamport en la cuarta parte y Merkle permite firmar varias veces con una sola clave pública. El parámetro $w$ decide el equilibrio entre tamaño y tiempo: con $w=256$ la firma baja a 1\,252 bytes, pero el cómputo es 13 veces mayor. El ataque a Lamport muestra que el estado es lo más delicado: con seis firmas hechas con la misma clave, un atacante falsificó una firma válida en los 1\,000 ensayos, en milisegundos. Queda como trabajo futuro probar W-OTS+ y SLH-DSA (sin estado), y escribir una versión en C para comparar tiempos con ECDSA en igualdad de condiciones.
+Una firma basada en hash es una alternativa viable: su seguridad depende solo de SHA-256, y con $w=16$ el árbol de Merkle verifica en apenas 2,5 veces el tiempo de ECDSA P-256, aun en Python puro y frente a código C, con 16 firmas bajo una clave pública de 32 bytes. Su costo está en el tamaño: la firma es 36 veces más grande (2\,308 frente a 64 bytes). Cada esquema corrige un problema del anterior: WOTS deja la firma de Lamport en la cuarta parte y Merkle permite firmar varias veces con una sola clave pública. El parámetro $w$ decide el equilibrio entre tamaño y tiempo: con $w=256$ la firma baja a 1\,252 bytes, pero el cómputo es 13 veces mayor. El ataque a Lamport muestra que el estado es lo más delicado: con seis firmas hechas con la misma clave, un atacante falsificó una firma válida en los 1\,000 ensayos, en milisegundos. Queda como trabajo futuro probar W-OTS+ y SLH-DSA (sin estado), y escribir una versión en C para comparar tiempos con ECDSA en igualdad de condiciones.
 
 % =====================================================================
 {\sloppy\printbibliography[title={Referencias}]}
@@ -282,11 +283,13 @@ Una firma basada en hash es viable en tiempo, pero cara en tamaño. Con $w=16$, 
 \vspace{0.5cm}
 \textbf{Retroalimentación recibida} del equipo \pend{equipo revisor}:
 
-\noindent\begin{tabular}{p{0.25\linewidth}p{0.4\linewidth}p{0.25\linewidth}}
+\noindent\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
   \toprule
   Aspecto & Comentario & Cómo se incorporó \\
   \midrule
-  \pend{aspecto} & \pend{comentario recibido} & \pend{cambio hecho} \\
+  Idea y aporte & \enquote{Una propuesta no tan solo original si no necesaria ante la amenaza que lograron identificar; el sistema propuesto es bastante robusto en su diseño.} & Fortaleza; se mantiene. \\
+  Comparación Python y C & \enquote{La comparativa no es justa por haberlo programado en Python, siendo el otro algoritmo realizado en C; debieron hacerlo en el mismo lenguaje.} & Lo declaramos en Metodología y Análisis: el sesgo favorece a ECDSA, así que 2,5 veces es una cota conservadora. Una versión en C queda como trabajo futuro. \\
+  Fortalezas & \enquote{El mayor problema fue haber centrado la falla de su investigación y no explicar las fortalezas.} & La conclusión ahora parte por las fortalezas: seguridad basada solo en el hash, verificación a 2,5 veces ECDSA y 16 firmas con 32 bytes de clave pública. \\
   \bottomrule
 \end{tabular}
 

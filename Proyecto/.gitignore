@@ -2,3 +2,7 @@ videitos/
 guion_video.md
 __pycache__/
 *.pyc
+
+# Videos: pesados, van en Drive
+*.mov
+*.mp4
