@@ -17,7 +17,7 @@ Actualizado: 1-dic.
 3. ~~Retroalimentación cruzada~~: dada y recibida con Los LoRabrothers (grupo 5), en el anexo A (1-dic).
 4. ~~Revisión entre todos~~: aprobada (1-dic). Redacción pulida y unidades en todos los encabezados de tabla.
 5. **Entrega:** `\borradorfalse` aplicado y PDF finales compilados (2-dic). Falta solo subirlos. El informe tiene 11 páginas: cuerpo y referencias en 7 (págs. 3 a 9) y el anexo en las 10 y 11.
-6. **Anexo B (2-dic, pedido de la profesora):** justificación de $w=16$ y $h=4$ con RFC 8391, RFC 8554, SP 800-208 y FIPS 205, con referencias propias para no alargar el cuerpo (sigue en págs. 3 a 9). PDF de 13 págs. recompilado; **resubir a Aula antes de hoy 23:59**.
+6. **Anexo B (2-dic, pedido de la profesora):** justificación de $w=16$ y $h=4$ con RFC 8391, RFC 8554, SP 800-208 y FIPS 205, con referencias propias para no alargar el cuerpo (sigue en págs. 3 a 9). PDF de 13 págs. recompilado; resubido a Aula (2-dic, ~11:40). ✅
 
 **Revisión de consistencia (1-dic, Claude):** cuadran entre sí los números del informe, las láminas, el README, `resultados.json` y `ataque_resultados.json`, y la demo (7 bits fijos, 130 intentos). Pasan las 10 pruebas. Corregido: «Standards y Technology» en las referencias del NIST, fecha de la portada (diciembre) y cita de W-OTS+ (Hülsing, 2013).
 
