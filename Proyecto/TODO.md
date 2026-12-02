@@ -13,7 +13,7 @@ Actualizado: 1-dic.
 
 ## Lo que falta (en orden)
 1. ~~Video de 5 min~~: listo en Google Drive; link en el informe (`\urlvideo`) y en la lámina del video, con QR (1-dic). El `.mov` queda fuera del repo (`.gitignore`).
-2. **Ensayo de 15 min:** guía de tiempos (comentarios en `presentacion/main.tex`): intro 0:00–4:00 (láminas 1 a 7, unos 35 s cada una), video 4:00–9:45 (dura 5:44), resultados, contraste, ataque, limitaciones y conclusiones 9:45–12:40, preguntas hasta 15:00. Los gráficos de w pasaron a respaldo para dar holgura (2-dic).
+2. **Ensayo de 15 min (hoy en la noche, si se puede):** intro de 3 a 5 min (láminas 1 a 6), video de 5 min, y resultados, ataque, limitaciones y conclusiones en máximo 7 min (láminas 8 a 12). Cronometrar: con las 2 láminas nuevas, el bloque final puede pasarse.
 3. ~~Retroalimentación cruzada~~: dada y recibida con Los LoRabrothers (grupo 5), en el anexo A (1-dic).
 4. ~~Revisión entre todos~~: aprobada (1-dic). Redacción pulida y unidades en todos los encabezados de tabla.
 5. **Entrega:** `\borradorfalse` aplicado y PDF finales compilados (2-dic). Falta solo subirlos. El informe tiene 11 páginas: cuerpo y referencias en 7 (págs. 3 a 9) y el anexo en las 10 y 11.
