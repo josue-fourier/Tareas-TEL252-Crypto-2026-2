@@ -46,7 +46,7 @@
   \titlepage
 \end{frame}
 
-% ---------- 0:15 Problema ----------
+% ---------- 0:10 Problema ----------
 \begin{frame}{Problema: las firmas actuales no resisten un computador cuántico}
   \begin{itemize}
     \item RSA, DSA y ECDSA son seguras porque factorizar enteros y calcular logaritmos discretos es difícil.
@@ -64,7 +64,7 @@
   \centering\textbf{¿Cuánto cuesta esa seguridad en tamaño y en tiempo?}
 \end{frame}
 
-% ---------- 0:50 Lamport ----------
+% ---------- 0:45 Lamport ----------
 \begin{frame}{Lamport: la firma basada en hash más simple}
   \centering
   \begin{tikzpicture}[every node/.style={font=\scriptsize},
@@ -104,7 +104,7 @@
   \end{itemize}
 \end{frame}
 
-% ---------- 1:45 WOTS ----------
+% ---------- 1:20 WOTS ----------
 \begin{frame}{WOTS: firmar varios bits a la vez con cadenas de hash}
   \centering
   \begin{tikzpicture}[every node/.style={font=\scriptsize},
@@ -142,7 +142,7 @@
   \end{itemize}
 \end{frame}
 
-% ---------- 2:45 Merkle ----------
+% ---------- 2:00 Merkle ----------
 \begin{frame}{Árbol de Merkle: muchas firmas con una sola clave pública}
   \begin{columns}[c]
     \column{0.5\textwidth}
@@ -175,7 +175,7 @@
   \end{columns}
 \end{frame}
 
-% ---------- 3:30 Hipótesis ----------
+% ---------- 2:40 Hipótesis ----------
 \begin{frame}{Hipótesis y objetivos}
   \begin{block}{Hipótesis}
     Un árbol de Merkle ($h=4$) con WOTS ($w=16$), escrito en Python puro, verifica en
@@ -192,7 +192,7 @@
   \end{itemize}
 \end{frame}
 
-% ---------- 4:15 Metodología ----------
+% ---------- 3:15 Metodología ----------
 \begin{frame}{Metodología}
   \begin{columns}[T]
     \column{0.56\textwidth}
@@ -218,8 +218,8 @@
   \end{columns}
 \end{frame}
 
-% ---------- 5:00 Video ----------
-\begin{frame}{Prueba de concepto (video, 5 min)}
+% ---------- 4:00 Video (5:44) ----------
+\begin{frame}{Prueba de concepto (video)}
   \centering
   \qrcode[height=2cm]{https://drive.google.com/file/d/1EmPPpU11mxcHJ5W-hWyyiSectAkFmvWV/view}\quad\raisebox{0.8cm}{\Large\href{https://drive.google.com/file/d/1EmPPpU11mxcHJ5W-hWyyiSectAkFmvWV/view}{\textcolor{azul}{Ver el video en Google Drive}}}\\[0.8em]
   \normalsize
@@ -240,7 +240,7 @@
   \end{columns}
 \end{frame}
 
-% ---------- 10:00 Resultados: tabla ----------
+% ---------- 9:45 Resultados: tabla ----------
 \begin{frame}{Resultados: tamaño y tiempo de cada esquema ($N=10\,000$)}
   \centering
   \small\setlength{\tabcolsep}{4pt}
@@ -268,21 +268,7 @@
   \end{itemize}
 \end{frame}
 
-% ---------- 10:45 Resultados: figuras ----------
-\begin{frame}{Resultados: efecto de $w$ en Merkle}
-  \begin{columns}[T,onlytextwidth]
-    \column{0.5\textwidth}
-    \centering
-    \includegraphics[height=0.66\textheight,keepaspectratio]{tamano_tiempo_w.pdf}\\[2pt]
-    \parbox{0.92\linewidth}{\centering\small\textbf{(a)} Al subir $w$, la firma se achica y los tiempos suben.}
-    \column{0.5\textwidth}
-    \centering
-    \includegraphics[height=0.66\textheight,keepaspectratio]{comparacion_ecdsa.pdf}\\[2pt]
-    \parbox{0.92\linewidth}{\centering\small\textbf{(b)} Frente a ECDSA, con $w=16$ las dos razones caen en las bandas verdes de la hipótesis.}
-  \end{columns}
-\end{frame}
-
-% ---------- 11:30 Contraste ----------
+% ---------- 10:30 Contraste ----------
 \begin{frame}{Contraste con la hipótesis: se cumplen las 4 partes}
   \centering
   \footnotesize\setlength{\tabcolsep}{4pt}
@@ -308,7 +294,7 @@
   \end{itemize}
 \end{frame}
 
-% ---------- 12:15 Ataque ----------
+% ---------- 11:05 Ataque ----------
 \begin{frame}{Ataque a Lamport: por qué una clave de un solo uso no se reutiliza}
   \centering
   \includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{ataque_lamport.pdf}
@@ -335,7 +321,7 @@
   \end{columns}
 \end{frame}
 
-% ---------- 13:00 Limitaciones ----------
+% ---------- 11:40 Limitaciones ----------
 \begin{frame}{Limitaciones: frente al estándar FIPS 205}
   \begin{columns}[c,onlytextwidth]
     \column{0.55\textwidth}
@@ -353,7 +339,7 @@
   \end{columns}
 \end{frame}
 
-% ---------- 13:45 Conclusiones ----------
+% ---------- 12:10 Conclusiones ----------
 \begin{frame}{Conclusiones}
   \begin{itemize}
     \item Una firma basada en hash es viable: su seguridad depende solo del hash, y verificar cuesta solo 2,5 veces lo que cuesta ECDSA,
@@ -370,7 +356,7 @@
   \textbf{Trabajo futuro:} probar W-OTS+ y SLH-DSA (sin estado), y una versión en C.
 \end{frame}
 
-% ---------- 14:30 Cierre ----------
+% ---------- 12:40 Cierre y preguntas (hasta 15:00) ----------
 \begin{frame}
   \centering
   {\Large ¡Gracias! ¿Preguntas?}\\[1.2em]
@@ -404,6 +390,20 @@
 
 % ---------- Respaldo (para preguntas) ----------
 \appendix
+% ---------- Respaldo: gráficos de w (para preguntas) ----------
+\begin{frame}{Respaldo: efecto de $w$ en Merkle}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \centering
+    \includegraphics[height=0.66\textheight,keepaspectratio]{tamano_tiempo_w.pdf}\\[2pt]
+    \parbox{0.92\linewidth}{\centering\small\textbf{(a)} Al subir $w$, la firma se achica y los tiempos suben.}
+    \column{0.5\textwidth}
+    \centering
+    \includegraphics[height=0.66\textheight,keepaspectratio]{comparacion_ecdsa.pdf}\\[2pt]
+    \parbox{0.92\linewidth}{\centering\small\textbf{(b)} Frente a ECDSA, con $w=16$ las dos razones caen en las bandas verdes de la hipótesis.}
+  \end{columns}
+\end{frame}
+
 \begin{frame}{Respaldo: tiempos por operación (media $\pm$ desv. est.)}
   \centering
   \small
