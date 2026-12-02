@@ -7,6 +7,8 @@
 % =====================================================================
 \documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[spanish,es-tabla]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -94,7 +96,7 @@
   {\scriptsize En \textcolor{azul}{\textbf{azul}}: los secretos que se revelan para firmar (uno por bit de $H(m)$).}
   \vspace{0.5em}
   \begin{itemize}
-    \item \textbf{Firmar:} por cada bit de $H(m)$ se revela el secreto de esa fila: 256 secretos, \textbf{8\,192 B}.
+    \item \textbf{Firmar:} por cada bit de $H(m)$ se revela el secreto de esa fila: 256 secretos, \textbf{8\,192~B}.
     \item \textbf{Verificar:} se aplica $H$ a cada secreto revelado y se compara con la clave pública.
     \item \textbf{Un solo uso:} cada firma revela la mitad de los secretos. Con varias firmas, un atacante
           junta secretos y arma una firma nueva (lo medimos en el ataque).
@@ -354,7 +356,7 @@
 % ---------- 13:45 Conclusiones ----------
 \begin{frame}{Conclusiones}
   \begin{itemize}
-    \item En tiempo, una firma basada en hash es viable: verificar cuesta solo 2,5 veces lo que cuesta ECDSA,
+    \item Una firma basada en hash es viable: su seguridad depende solo del hash, y verificar cuesta solo 2,5 veces lo que cuesta ECDSA,
           incluso en Python puro.
     \item Cada esquema resuelve un problema del anterior: WOTS achica la firma de Lamport a la cuarta parte,
           y Merkle permite 16 firmas con una clave pública de 32 B.
@@ -390,8 +392,8 @@
 \begin{frame}{Referencias}
   \scriptsize
   \begin{itemize}
-    \item Lamport, L. (1979). Constructing digital signatures from a one way function. \emph{SRI CSL-98}.
-    \item Merkle, R. C. (1989). A certified digital signature. \emph{CRYPTO '89}.
+    \item Lamport, L. (1979). Constructing digital signatures from a one-way function. \emph{SRI CSL-98}.
+    \item Merkle, R. C. (1990). A certified digital signature. \emph{CRYPTO '89}.
     \item Shor, P. W. (1994). Algorithms for quantum computation. \emph{FOCS}.
     \item Grover, L. K. (1996). A fast quantum mechanical algorithm for database search. \emph{STOC}.
     \item NIST (2020). \emph{SP 800-208: Recommendation for stateful hash-based signature schemes}.
