@@ -1,6 +1,6 @@
 # Proyecto TEL252: firmas digitales basadas en hash
 
-Equipo **Hashquantum (grupo 12)**. Pendientes, roles y cómo compilar: [TODO.md](TODO.md).
+Equipo **Hashquantum (grupo 7)**. Pendientes, roles y cómo compilar: [TODO.md](TODO.md).
 
 ```
 Proyecto/

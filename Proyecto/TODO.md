@@ -52,7 +52,7 @@ Actualizado: 1-dic.
 - [ ] Dudas para Berioska: si vale usar una librería para ECDSA y dónde publicar el video. Páginas: decidimos no contar portada ni índice; cuerpo + referencias = 7 páginas exactas (págs. 3-9 del PDF) y el anexo queda en la 10
 - [ ] Conseguir un grupo para la retroalimentación cruzada, y el anexo con la retroalimentación dada y recibida → después de presentar
 - [ ] Revisar la introducción y la metodología
-- [x] Roles USM de los 4 integrantes en la portada del informe. Equipo: **Hashquantum (grupo 12)**
+- [x] Roles USM de los 4 integrantes en la portada del informe. Equipo: **Hashquantum (grupo 7)**
 - [ ] Revisión final y PDF de entrega (`\borradorfalse`)
 - [x] Páginas: con la cita nueva, cuerpo + referencias siguen en 7 (págs. 3 a 9) y el anexo en la 10 (1-dic)
 

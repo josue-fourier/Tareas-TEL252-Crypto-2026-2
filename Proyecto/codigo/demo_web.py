@@ -540,7 +540,7 @@ def main() -> None:
     url = f"http://{args.host}:{args.port}/"
 
     print("=" * 68)
-    print("  DEMO VISUAL TEL252 — Hashquantum (Grupo 12)")
+    print("  DEMO VISUAL TEL252 — Hashquantum (Grupo 7)")
     print(f"  Servidor local activo en: {url}")
     print("  Atajos en pantalla: [1][2][3] cambiar parte | [Espacio] acción | [C] código")
     print("  Presiona Ctrl+C para detener.")
