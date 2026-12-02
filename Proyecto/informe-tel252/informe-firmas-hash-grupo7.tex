@@ -153,10 +153,10 @@ WOTS mejora Lamport agrupando los bits del resumen en dígitos de base $w$ \pare
 \end{aligned}
 \end{equation}
 
-Con un $w$ más grande, la firma tiene menos elementos, pero las cadenas son más largas y hay más que calcular. Evaluamos $w=4$, 16 y 256, con $w=16$ como caso principal.
+Con un $w$ más grande, la firma tiene menos elementos, pero las cadenas son más largas y hay más que calcular. Evaluamos $w=4$, 16 y 256, con $w=16$ como caso principal (justificación en el Anexo~\ref{anx:parametros}).
 
 \subsection{Árbol de Merkle}
-El árbol de Merkle permite usar muchas claves WOTS con una sola clave pública. Se generan $2^h$ claves y sus hashes son las hojas de un árbol binario. Cada nodo es el hash de sus dos hijos concatenados, y la raíz es la clave pública del esquema \parencite{merkle1989}. Una firma lleva la firma WOTS, lo necesario para reconstruir su clave pública, los $h$ hashes hermanos del camino hasta la raíz y un índice de 4 bytes. En nuestra implementación, la clave pública WOTS va como su hash, de 32 bytes, así que $|\sigma_{\mathrm{Merkle}}|=|\sigma_{\mathrm{WOTS}}|+32+32h+4$ bytes: la firma teórica de la Tabla~\ref{tab:tamanos}. Usamos $h=4$, es decir, 16 claves de un solo uso. El firmante tiene que anotar qué índices ya usó para no repetirlos. XMSS y LMS siguen esta idea y están estandarizados en NIST SP 800-208 \parencite{nist800208}.
+El árbol de Merkle permite usar muchas claves WOTS con una sola clave pública. Se generan $2^h$ claves y sus hashes son las hojas de un árbol binario. Cada nodo es el hash de sus dos hijos concatenados, y la raíz es la clave pública del esquema \parencite{merkle1989}. Una firma lleva la firma WOTS, lo necesario para reconstruir su clave pública, los $h$ hashes hermanos del camino hasta la raíz y un índice de 4 bytes. En nuestra implementación, la clave pública WOTS va como su hash, de 32 bytes, así que $|\sigma_{\mathrm{Merkle}}|=|\sigma_{\mathrm{WOTS}}|+32+32h+4$ bytes: la firma teórica de la Tabla~\ref{tab:tamanos}. Usamos $h=4$, es decir, 16 claves de un solo uso (Anexo~\ref{anx:parametros}). El firmante tiene que anotar qué índices ya usó para no repetirlos. XMSS y LMS siguen esta idea y están estandarizados en NIST SP 800-208 \parencite{nist800208}.
 
 \subsection{SLH-DSA y FIPS 205}
 El estándar FIPS 205 del NIST define SLH-DSA, una firma basada en hash que no necesita guardar estado entre firmas. En su categoría de seguridad 1 ($n=16$ bytes), romperla cuesta al menos lo mismo que buscar una clave de AES-128. En esa categoría, las variantes con SHA2 y con SHAKE firman con 7\,856 bytes en las versiones 128s y con 17\,088 bytes en las 128f, y admiten hasta $2^{64}$ firmas por clave. La clave pública ocupa 32 bytes en todos los casos. Las variantes \textit{s} apuntan a firmas pequeñas y las \textit{f}, a la rapidez \parencite{fips205}.
@@ -296,5 +296,39 @@ Una firma basada en hash es una alternativa viable: su seguridad depende solo de
   Fortalezas & \enquote{El mayor problema fue haber centrado la falla de su investigación y no explicar las fortalezas.} & La conclusión ahora parte por las fortalezas: seguridad basada solo en el hash, verificación a 2,5 veces ECDSA y 16 firmas con 32 bytes de clave pública. \\
   \bottomrule
 \end{tabular}
+
+\clearpage
+\begin{refsection}
+\section{Justificación de los parámetros $w$ y $h$}
+\label{anx:parametros}
+% Agregado tras la presentación (2-dic), a pedido de la profesora.
+% =====================================================================
+\textbf{Parámetro de Winternitz, $w=16$.} Es el valor que fijan los estándares. La RFC~8391 (XMSS) limita $w$ a 4 y 16 porque \enquote{these values yield optimal trade-offs and easy implementation} (§3.1.1), y en su justificación (§6) elige $w=16$ para todos sus conjuntos de parámetros: \enquote{No bigger values are included since the decrease in signature size then becomes less significant. Furthermore, the value $w = 16$ considerably simplifies the implementations} \parencite{rfc8391}. NIST SP 800-208 adopta esos conjuntos \parencite{nist800208}. Los 12 conjuntos de SLH-DSA usan $\lg w=4$, es decir, $w=16$ (FIPS 205, §11, Tabla~2) \parencite{fips205}. La RFC~8554 (LMS) describe $w$ como un compromiso entre espacio y tiempo, que \enquote{has little effect on security} (§4.1). En LMS, $w$ es el número de bits por dígito, así que su conjunto LMOTS\_SHA256\_N32\_W4 equivale a nuestro $w=16$, con las mismas $p=67$ cadenas \parencite{rfc8554}.
+
+Nuestras mediciones muestran el mismo compromiso (Tabla~\ref{tab:justw}). Cada paso deja la firma WOTS en la mitad, pero el primero (de $w=4$ a 16) cuesta 1,7 veces el tiempo de verificación y el segundo (de 16 a 256), 8,1 veces. Además, con $w=16$ cada dígito es un nibble, un carácter hexadecimal del resumen, y eso simplifica el código.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Efecto de $w$ en WOTS (medición propia, $N=10\,000$).}
+  \label{tab:justw}
+  \begin{tabular}{lrr}
+    \toprule
+    Cambio & Firma (B) & Verificar (ms) \\
+    \midrule
+    $w=4\to16$   & $4\,256\to2\,144$ ($-50$~\%) & $0{,}090\to0{,}154$ ($\times1{,}7$) \\
+    $w=16\to256$ & $2\,144\to1\,088$ ($-49$~\%) & $0{,}154\to1{,}243$ ($\times8{,}1$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Altura del árbol, $h=4$.} La altura fija cuántas firmas admite una clave ($2^h$) y cuánto cuesta generarla. La RFC~8391 lo resume así: \enquote{Increasing the height allows using a key pair for more signatures, but it also increases the signature size and slows down key generation, signing, and verification} (§5.3.1) \parencite{rfc8391}. Según la RFC~8554, el único inconveniente de un árbol LMS único es el tiempo de generar la clave pública, porque hay que calcular todas las claves de un solo uso (§6.4) \parencite{rfc8554}. En producción se usa $h=10$, 16 o 20 en XMSS y de 5 a 25 en LMS. Nuestro $h=4$ no es un parámetro de producción, sino una elección para la prueba de concepto, por tres razones:
+\begin{itemize}
+  \item \textbf{Se agota en la demostración.} Con $2^4=16$ claves se puede mostrar en vivo que el firmante rechaza el decimoséptimo mensaje, que es la gestión de estado que exige SP 800-208 \parencite{nist800208}.
+  \item \textbf{Es un bloque de un esquema estandarizado.} En FIPS 205, SLH-DSA-SHA2-256f usa $n=32$, $\lg w=4$ y árboles XMSS de altura $h'=4$ en cada una de sus $d=17$ capas (Tabla~2) \parencite{fips205}. Nuestro árbol (SHA-256, $n=32$, $w=16$, $h=4$) tiene las mismas dimensiones que una de esas capas.
+  \item \textbf{Los resultados se extrapolan.} Cada nivel suma solo 32~B a la firma: $|\sigma_{\mathrm{Merkle}}|=2\,144+32+32h+4=2\,180+32h$ bytes. Para $h=10$, 16 y 20, la fórmula da 2\,500, 2\,692 y 2\,820~B, exactamente los tamaños de XMSS-SHA2\_10/16/20\_256 en la Tabla~3 de la RFC~8391 \parencite{rfc8391}. Lo que crece de forma exponencial es la generación de claves, proporcional a $2^h$. Medimos 5,25~ms con $h=4$, así que $h=20$ tomaría unos $2^{16}\cdot5{,}25\text{ ms}\approx6$ minutos por clave en Python puro, lo que no cabe en un benchmark de 10\,000 repeticiones.
+\end{itemize}
+
+{\sloppy\printbibliography[heading=subbibliography,title={Referencias del Anexo~B}]}
+\end{refsection}
 
 \end{document}
