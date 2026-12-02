@@ -4,7 +4,7 @@ Equipo **Hashquantum (grupo 7)**. Pendientes, roles y cómo compilar: [TODO.md](
 
 ```
 Proyecto/
-├── informe-tel252/          Informe LaTeX (main.tex, referencias.bib)
+├── informe-tel252/          Informe LaTeX (informe-firmas-hash-grupo7.tex, referencias.bib)
 │   └── figuras/             PDF de las figuras (los genera codigo/bench.ipynb)
 ├── presentacion/            Beamer de la presentación (toma las figuras de ../informe-tel252/figuras)
 └── codigo/
@@ -43,5 +43,5 @@ Solo usan la biblioteca estándar (`hashlib`), salvo ECDSA en `bench.ipynb` (`cr
 
 ## Compilar
 
-- Informe y presentación: `latexmk -pdf main.tex` dentro de cada carpeta. Los `main.pdf` están en `.gitignore`.
+- Informe: `latexmk -pdf informe-firmas-hash-grupo7.tex` en `informe-tel252/`; presentación: `latexmk -pdf presentacion-firmas-hash-grupo7.tex` en `presentacion/`. Los PDF compilados están en `.gitignore`.
 - Código nuevo: agregar módulos en `codigo/` y reutilizar `H` de `merkle_wots.py`.

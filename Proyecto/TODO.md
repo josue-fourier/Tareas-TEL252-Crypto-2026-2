@@ -30,7 +30,7 @@ Actualizado: 1-dic.
 - [x] Resultados del informe: Tablas 1 y 2 y Figura 1 (P2)
 - [x] Análisis: contraste con la hipótesis (las 4 partes se cumplen), predicción frente a medición y variabilidad (P2)
 - [x] PoC de Merkle: 16 firmas, mensaje alterado, firma de otro árbol y firma #17 rechazada (P2)
-- [x] Borrador de la presentación Beamer (`presentacion/main.tex`, 15 láminas)
+- [x] Borrador de la presentación Beamer (`presentacion/presentacion-firmas-hash-grupo7.tex`, 15 láminas)
 - [x] Pruebas (10) y `demo.py` verificados en el servidor (29-nov)
 
 ## Pendiente
@@ -40,13 +40,13 @@ Actualizado: 1-dic.
 - [x] WOTS w = 4, 16 y 256 con sus 3 pruebas. Ya existe en `codigo/merkle_wots.py`: reutilizarlo o validarlo, no duplicarlo (`codigo/test_esquemas.py`, `codigo/demo.py`)
 - [x] Ataque a Lamport con k = 6 firmas: bits fijos e intentos observados frente a los esperados (≈ 2^8) (`codigo/lamport.py`)
 - [x] `demo.py` para el video (`codigo/demo.py`)
-- [x] Informe: párrafo "Prueba de concepto" (Lamport, WOTS y ataque) y la "Firma medida" de Lamport en la Tabla 1 (`informe-tel252/main.tex`)
+- [x] Informe: párrafo "Prueba de concepto" (Lamport, WOTS y ataque) y la "Firma medida" de Lamport en la Tabla 1 (`informe-tel252/informe-firmas-hash-grupo7.tex`)
 - [x] Código nuevo en `codigo/`, importando `H` de `merkle_wots.py` (sirve como `common.py`)
 
 ### P3: Seba
 - [x] Marco teórico nuevo (Seba, 29-nov). Claude corrigió un `section` duplicado, la fórmula del tamaño de la firma Merkle (la usa la Tabla 1), los $w$ evaluados y el formato de números
 - [x] FIPS 205: categoría 1, SLH-DSA-128s/128f (7 856 / 17 088 B) y 2^64 firmas por clave, en el marco teórico
-- [ ] Revisar y ajustar el borrador de las diapositivas (`presentacion/main.tex`)
+- [ ] Revisar y ajustar el borrador de las diapositivas (`presentacion/presentacion-firmas-hash-grupo7.tex`)
 
 ### P4: Cristian
 - [ ] Dudas para Berioska: si vale usar una librería para ECDSA y dónde publicar el video. Páginas: decidimos no contar portada ni índice; cuerpo + referencias = 7 páginas exactas (págs. 3-9 del PDF) y el anexo queda en la 10
@@ -76,11 +76,11 @@ Actualizado: 1-dic.
 Todo se compila con `latexmk` (pdflatex más biber). En code-server, LaTeX Workshop lo hace al guardar.
 
 ```bash
-cd Proyecto/informe-tel252 && latexmk -pdf main.tex
-cd Proyecto/presentacion   && latexmk -pdf main.tex
+cd Proyecto/informe-tel252 && latexmk -pdf informe-firmas-hash-grupo7.tex
+cd Proyecto/presentacion   && latexmk -pdf presentacion-firmas-hash-grupo7.tex
 ```
 
-- **Modo borrador:** el informe y la presentación tienen `\borradortrue`. Con eso, cada `\pend{...}` se ve en **rojo** y marca lo que falta. Para entregar, cambien a `\borradorfalse` en los dos `main.tex` (informe, línea ~20; presentación, en el preámbulo). Antes de entregar, busquen que no quede ningún `\pend{` con contenido real.
+- **Modo borrador:** el informe y la presentación tienen `\borradortrue`. Con eso, cada `\pend{...}` se ve en **rojo** y marca lo que falta. Para entregar, cambien a `\borradorfalse` en los dos `.tex` (informe, línea ~20; presentación, en el preámbulo). Antes de entregar, busquen que no quede ningún `\pend{` con contenido real.
 - **Figuras:** `codigo/bench.ipynb` (resultados) y `codigo/figuras_presentacion.py` (ataque y FIPS 205) las generan directo en `informe-tel252/figuras/`, y la presentación las toma de ahí.
-- **Archivos generados:** los auxiliares y los `main.pdf` están en `.gitignore`. No los suban.
+- **Archivos generados:** los auxiliares y los PDF compilados están en `.gitignore`. No los suban.
 - **Git:** antes de editar, hagan `git pull`. Hagan commits chicos para no pisarse.
