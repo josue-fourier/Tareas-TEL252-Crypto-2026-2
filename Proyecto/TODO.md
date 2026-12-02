@@ -14,9 +14,9 @@ Actualizado: 1-dic.
 ## Lo que falta (en orden)
 1. ~~Video de 5 min~~: listo en Google Drive; link en el informe (`\urlvideo`) y en la lámina del video, con QR (1-dic). El `.mov` queda fuera del repo (`.gitignore`).
 2. **Ensayo de 15 min (hoy en la noche, si se puede):** intro de 3 a 5 min (láminas 1 a 6), video de 5 min, y resultados, ataque, limitaciones y conclusiones en máximo 7 min (láminas 8 a 12). Cronometrar: con las 2 láminas nuevas, el bloque final puede pasarse.
-3. **Retroalimentación cruzada:** la recibida ya está en el anexo A, con cómo la incorporamos (la conclusión ahora parte por las fortalezas). Equipo: Los LoRabrothers (grupo 5). **Falta:** la retroalimentación que *nosotros* les dimos (tabla del anexo A con `\pend`).
+3. ~~Retroalimentación cruzada~~: dada y recibida con Los LoRabrothers (grupo 5), en el anexo A (1-dic).
 4. ~~Revisión entre todos~~: aprobada (1-dic). Redacción pulida y unidades en todos los encabezados de tabla.
-5. **Entrega (2-dic, cuando esté todo):** `\borradorfalse` en los dos `main.tex`, comprobar que no quede ningún `\pend{`, compilar y subir el PDF.
+5. **Entrega:** `\borradorfalse` aplicado y PDF finales compilados (2-dic). Falta solo subirlos. El informe tiene 11 páginas: cuerpo y referencias en 7 (págs. 3 a 9) y el anexo en las 10 y 11.
 
 **Revisión de consistencia (1-dic, Claude):** cuadran entre sí los números del informe, las láminas, el README, `resultados.json` y `ataque_resultados.json`, y la demo (7 bits fijos, 130 intentos). Pasan las 10 pruebas. Corregido: «Standards y Technology» en las referencias del NIST, fecha de la portada (diciembre) y cita de W-OTS+ (Hülsing, 2013).
 

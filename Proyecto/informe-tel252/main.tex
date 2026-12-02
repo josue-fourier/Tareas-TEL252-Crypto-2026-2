@@ -17,7 +17,7 @@
 
 % --- Modo borrador -----------------------------------------------------
 \newif\ifborrador
-\borradortrue   % <- cambiar a \borradorfalse para la entrega
+\borradorfalse  % entrega final (2-dic)
 
 % --- Idioma y tipografía ----------------------------------------------
 \usepackage[T1]{fontenc}
@@ -272,11 +272,15 @@ Una firma basada en hash es una alternativa viable: su seguridad depende solo de
 % =====================================================================
 \textbf{Retroalimentación dada} por el equipo Hashquantum (grupo 7) al equipo Los LoRabrothers (grupo 5; Andrés Huiliñir, Ignacio Panes, Diego Cisterna y Eduardo Mendoza), cuyo proyecto implementa un \textit{lightweight symmetric ratchet} en el cifrado de mensajes de LoRaWAN v1.1 para mitigar la vulnerabilidad de AES en modo CTR:
 
-\noindent\begin{tabular}{p{0.25\linewidth}p{0.68\linewidth}}
+\noindent\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}}
   \toprule
   Aspecto & Comentario \\
   \midrule
-  \pend{p.\,ej., hipótesis} & \pend{comentario entregado} \\
+  Problema y enfoque & Nos pareció un buen trabajo. El problema que eligieron es real y está bien delimitado: si un nodo LoRaWAN se reinicia y pierde el FCntUp, AES-CTR vuelve a usar el mismo keystream. Nos gustó que primero mostraran el ataque funcionando y después propusieran la solución. \\
+  Diseño & La idea de guardar solo la época en NVM y dejar la cadena en RAM también está bien pensada, porque así se escribe una sola vez por arranque. Además consideraron casos como pérdida de tramas, retransmisiones y fallos de escritura, y fueron honestos con las limitaciones del modelo. \\
+  Alcance de la propuesta & Sentimos que la propuesta junta dos cosas distintas. Para evitar que se repita el keystream bastaría con un contador de época guardado en NVM, y lo que realmente agrega el ratchet es el forward secrecy. Habría sido interesante compararlo con esa versión más simple para ver cuánto aporta el ratchet. \\
+  Modelo de atacante & El forward secrecy lo prueban volcando solo la NVM simulada, pero un dispositivo OTAA tiene guardadas sus claves raíz (AppKey/NwkKey). Si alguien las obtiene y capturó el join, podría volver a calcular AppSKey y con eso toda la cadena, así que faltó dejar claro contra qué atacante protege el esquema. \\
+  Costo en hardware & Nos quedamos con ganas de ver una estimación del costo en el hardware real: cuánto tiempo en aire agregan los 2 bytes de la época, y qué tan pesado es SHA-256 en un microcontrolador que normalmente trae acelerador para AES pero no para SHA. Ahí un KDF basado en AES-CMAC podría salir más barato. \\
   \bottomrule
 \end{tabular}
 
